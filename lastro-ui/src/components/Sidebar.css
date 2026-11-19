@@ -1,0 +1,579 @@
+.lastro-sidebar {
+  box-sizing: border-box;
+  display: flex;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  width: 224px;
+  height: 100dvh;
+  min-height: 100dvh;
+  flex: 0 0 224px;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 32px 20px 24px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: #102b25;
+  color: #93aba2;
+  font-family: Inter, Arial, sans-serif;
+  transition: width 220ms ease, flex-basis 220ms ease;
+}
+
+.lastro-dashboard {
+  overflow-x: clip;
+}
+
+.lastro-sidebar button,
+.lastro-sidebar a {
+  font: inherit;
+}
+
+.lastro-sidebar a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.lastro-sidebar__menu {
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+}
+
+.lastro-sidebar__brand {
+  display: block;
+  width: 129px;
+  height: 36px;
+}
+
+.lastro-sidebar__brand img {
+  display: block;
+  width: 129px;
+  height: 36px;
+}
+
+.lastro-sidebar__space {
+  box-sizing: border-box;
+  display: flex;
+  height: 61px;
+  flex-direction: column;
+  gap: 9px;
+  padding: 12px;
+  border-radius: 10px;
+  background: #25463c;
+}
+
+.lastro-sidebar__eyebrow {
+  display: block;
+  height: 12px;
+  color: #93aba2;
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 12px;
+}
+
+.lastro-sidebar__space > .lastro-sidebar__eyebrow {
+  letter-spacing: 1px;
+}
+
+.lastro-sidebar__account {
+  display: flex;
+  width: 100%;
+  height: 16px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #fff;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 16px;
+  text-align: left;
+}
+
+.lastro-sidebar__account svg {
+  flex: 0 0 14px;
+  color: #93aba2;
+}
+
+.lastro-sidebar__navigation ul {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin: 7px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lastro-sidebar__nav-item {
+  box-sizing: border-box;
+  display: flex;
+  width: 184px;
+  height: 46px;
+  align-items: center;
+  gap: 11px;
+  padding: 0 12px;
+  border-radius: 8px;
+  color: #93aba2;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 15px;
+  white-space: nowrap;
+}
+
+.lastro-sidebar__nav-item svg {
+  flex: 0 0 18px;
+  color: #93aba2;
+}
+
+.lastro-sidebar__nav-item--active {
+  background: #25463c;
+  color: #fff;
+  font-weight: 600;
+}
+
+.lastro-sidebar__nav-item--active svg {
+  color: #bce9ce;
+}
+
+.lastro-sidebar__footer {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.lastro-sidebar__message {
+  box-sizing: border-box;
+  display: flex;
+  height: 126px;
+  flex-direction: column;
+  gap: 10px;
+  padding: 15px;
+  border: 1px solid #375047;
+  border-radius: 10px;
+}
+
+.lastro-sidebar__message > svg {
+  flex: 0 0 22px;
+  color: #bce9ce;
+}
+
+.lastro-sidebar__message h2,
+.lastro-sidebar__message p {
+  width: 100%;
+  margin: 0;
+}
+
+.lastro-sidebar__message h2 {
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 16px;
+}
+
+.lastro-sidebar__message p {
+  color: #93aba2;
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 17.6px;
+}
+
+.lastro-sidebar__help {
+  display: flex;
+  width: 134px;
+  height: 18px;
+  align-items: center;
+  gap: 10px;
+  padding-left: 12px;
+  color: #93aba2;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 15px;
+}
+
+.lastro-sidebar__help svg {
+  flex: 0 0 18px;
+}
+
+.lastro-sidebar__profile {
+  box-sizing: border-box;
+  display: flex;
+  width: 184px;
+  height: 56px;
+  align-items: center;
+  gap: 10px;
+  padding-top: 19px;
+  border-top: 1px solid #375047;
+}
+
+.lastro-sidebar__avatar {
+  box-sizing: border-box;
+  display: flex;
+  width: 36px;
+  height: 36px;
+  flex: 0 0 36px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50px;
+  background: #94b8a2;
+  color: #102b25;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 15px;
+}
+
+.lastro-sidebar__identity {
+  display: flex;
+  min-width: 0;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 4px;
+  color: #fff;
+}
+
+.lastro-sidebar__identity span:first-child {
+  overflow: hidden;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 15px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.lastro-sidebar__identity span:last-child {
+  color: #93aba2;
+  font-size: 10px;
+  font-weight: 400;
+  line-height: 12px;
+}
+
+.lastro-sidebar__logout {
+  display: flex;
+  width: 16px;
+  height: 16px;
+  flex: 0 0 16px;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #93aba2;
+  cursor: pointer;
+}
+
+.lastro-sidebar__logout-error {
+  margin: -14px 0 0;
+  color: #f0b5a8;
+  font-size: 10px;
+  line-height: 14px;
+}
+
+.lastro-sidebar a:focus-visible,
+.lastro-sidebar button:focus-visible {
+  border-radius: 4px;
+  outline: 2px solid #bce9ce;
+  outline-offset: 3px;
+}
+
+.lastro-sidebar__content {
+  display: flex;
+  min-height: 100%;
+  flex: 1;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.lastro-sidebar__brand-row {
+  display: flex;
+  height: 36px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.lastro-sidebar__collapse-toggle {
+  display: flex;
+  width: 30px;
+  height: 30px;
+  flex: 0 0 30px;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: #93aba2;
+  cursor: pointer;
+  transition: background-color 160ms ease, color 160ms ease;
+}
+
+.lastro-sidebar__mobile-close {
+  display: none;
+}
+
+.lastro-sidebar__collapse-toggle:hover {
+  background: #25463c;
+  color: #fff;
+}
+
+.lastro-sidebar__overlay,
+.lastro-dashboard__mobile-menu-trigger {
+  display: none;
+}
+
+.lastro-sidebar--desktop-collapsed {
+  width: 76px;
+  flex-basis: 76px;
+  padding-right: 10px;
+  padding-left: 10px;
+}
+
+.lastro-sidebar--desktop-collapsed .lastro-sidebar__brand {
+  width: 26px;
+  overflow: hidden;
+}
+
+.lastro-sidebar--desktop-collapsed .lastro-sidebar__collapse-toggle {
+  width: 26px;
+  flex-basis: 26px;
+}
+
+.lastro-sidebar--desktop-collapsed .lastro-sidebar__menu {
+  gap: 24px;
+}
+
+.lastro-sidebar--desktop-collapsed .lastro-sidebar__space {
+  align-items: center;
+  padding-right: 0;
+  padding-left: 0;
+}
+
+.lastro-sidebar--desktop-collapsed .lastro-sidebar__space > .lastro-sidebar__eyebrow,
+.lastro-sidebar--desktop-collapsed .lastro-sidebar__account span,
+.lastro-sidebar--desktop-collapsed .lastro-sidebar__navigation > .lastro-sidebar__eyebrow,
+.lastro-sidebar--desktop-collapsed .lastro-sidebar__nav-item span,
+.lastro-sidebar--desktop-collapsed .lastro-sidebar__message h2,
+.lastro-sidebar--desktop-collapsed .lastro-sidebar__message p,
+.lastro-sidebar--desktop-collapsed .lastro-sidebar__help span,
+.lastro-sidebar--desktop-collapsed .lastro-sidebar__identity {
+  display: none;
+}
+
+.lastro-sidebar--desktop-collapsed .lastro-sidebar__account {
+  justify-content: center;
+}
+
+.lastro-sidebar--desktop-collapsed .lastro-sidebar__navigation ul {
+  margin-top: 0;
+}
+
+.lastro-sidebar--desktop-collapsed .lastro-sidebar__nav-item,
+.lastro-sidebar--desktop-collapsed .lastro-sidebar__help {
+  width: 56px;
+  justify-content: center;
+  padding: 0;
+}
+
+.lastro-sidebar--desktop-collapsed .lastro-sidebar__message {
+  height: 56px;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+
+.lastro-sidebar--desktop-collapsed .lastro-sidebar__profile {
+  position: relative;
+  width: 56px;
+  height: 88px;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0;
+  padding-top: 8px;
+}
+
+.lastro-sidebar--desktop-collapsed .lastro-sidebar__logout {
+  margin-top: 4px;
+}
+
+@media (min-width: 641px) and (max-width: 1024px) {
+  .lastro-sidebar {
+    width: 76px;
+    flex-basis: 76px;
+    padding: 24px 10px;
+  }
+
+  .lastro-sidebar:not(.lastro-sidebar--tablet-expanded) .lastro-sidebar__brand {
+    width: 26px;
+    overflow: hidden;
+  }
+
+  .lastro-sidebar:not(.lastro-sidebar--tablet-expanded) .lastro-sidebar__collapse-toggle {
+    width: 26px;
+    flex-basis: 26px;
+  }
+
+  .lastro-sidebar:not(.lastro-sidebar--tablet-expanded) .lastro-sidebar__menu {
+    gap: 24px;
+  }
+
+  .lastro-sidebar:not(.lastro-sidebar--tablet-expanded) .lastro-sidebar__space {
+    align-items: center;
+    padding-right: 0;
+    padding-left: 0;
+  }
+
+  .lastro-sidebar:not(.lastro-sidebar--tablet-expanded) .lastro-sidebar__space > .lastro-sidebar__eyebrow,
+  .lastro-sidebar:not(.lastro-sidebar--tablet-expanded) .lastro-sidebar__account span,
+  .lastro-sidebar:not(.lastro-sidebar--tablet-expanded) .lastro-sidebar__navigation > .lastro-sidebar__eyebrow,
+  .lastro-sidebar:not(.lastro-sidebar--tablet-expanded) .lastro-sidebar__nav-item span,
+  .lastro-sidebar:not(.lastro-sidebar--tablet-expanded) .lastro-sidebar__message h2,
+  .lastro-sidebar:not(.lastro-sidebar--tablet-expanded) .lastro-sidebar__message p,
+  .lastro-sidebar:not(.lastro-sidebar--tablet-expanded) .lastro-sidebar__help span,
+  .lastro-sidebar:not(.lastro-sidebar--tablet-expanded) .lastro-sidebar__identity {
+    display: none;
+  }
+
+  .lastro-sidebar:not(.lastro-sidebar--tablet-expanded) .lastro-sidebar__account {
+    justify-content: center;
+  }
+
+  .lastro-sidebar:not(.lastro-sidebar--tablet-expanded) .lastro-sidebar__navigation ul {
+    margin-top: 0;
+  }
+
+  .lastro-sidebar:not(.lastro-sidebar--tablet-expanded) .lastro-sidebar__nav-item,
+  .lastro-sidebar:not(.lastro-sidebar--tablet-expanded) .lastro-sidebar__help {
+    width: 56px;
+    justify-content: center;
+    padding: 0;
+  }
+
+  .lastro-sidebar:not(.lastro-sidebar--tablet-expanded) .lastro-sidebar__message {
+    height: 56px;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+  }
+
+  .lastro-sidebar:not(.lastro-sidebar--tablet-expanded) .lastro-sidebar__profile {
+    width: 56px;
+    height: 88px;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0;
+    padding-top: 8px;
+  }
+
+  .lastro-sidebar:not(.lastro-sidebar--tablet-expanded) .lastro-sidebar__logout {
+    margin-top: 4px;
+  }
+
+  .lastro-sidebar--tablet-expanded {
+    width: 224px;
+    flex-basis: 224px;
+    padding: 24px 20px;
+  }
+}
+
+@media (max-width: 640px) {
+  .lastro-dashboard__mobile-menu-trigger {
+    display: flex;
+  }
+
+  .lastro-sidebar__overlay {
+    display: block;
+    position: fixed;
+    z-index: 40;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    background: rgb(0 0 0 / 48%);
+    cursor: default;
+    opacity: 1;
+    animation: lastro-sidebar-overlay-in 180ms ease both;
+  }
+
+  .lastro-sidebar {
+    position: fixed;
+    z-index: 50;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: min(86vw, 320px);
+    height: 100dvh;
+    min-height: 100dvh;
+    padding: 24px 20px;
+    transform: translateX(-101%);
+    transition: transform 220ms ease, visibility 0s linear 220ms;
+    visibility: hidden;
+  }
+
+  .lastro-sidebar--mobile-open {
+    transform: translateX(0);
+    transition-delay: 0s;
+    visibility: visible;
+  }
+
+  .lastro-sidebar__content {
+    width: 100%;
+  }
+
+  .lastro-sidebar__brand-row {
+    justify-content: flex-start;
+  }
+
+  .lastro-sidebar__collapse-toggle {
+    display: none;
+  }
+
+  .lastro-sidebar__mobile-close {
+    display: flex;
+    width: 36px;
+    height: 36px;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border: 1px solid #375047;
+    border-radius: 8px;
+    background: transparent;
+    color: #bce9ce;
+    cursor: pointer;
+  }
+
+  .lastro-sidebar__space,
+  .lastro-sidebar__navigation,
+  .lastro-sidebar__message,
+  .lastro-sidebar__profile {
+    width: 100%;
+  }
+
+  .lastro-sidebar__nav-item {
+    width: 100%;
+  }
+
+  .lastro-sidebar__help {
+    width: 100%;
+  }
+}
+
+@keyframes lastro-sidebar-overlay-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lastro-sidebar,
+  .lastro-sidebar__collapse-toggle,
+  .lastro-sidebar__overlay {
+    animation-duration: 0.01ms;
+    scroll-behavior: auto;
+    transition-duration: 0.01ms;
+  }
+}

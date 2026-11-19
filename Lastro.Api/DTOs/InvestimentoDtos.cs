@@ -6,9 +6,6 @@ namespace Lastro.Api.DTOs;
 
 public class InvestimentoInputDto
 {
-    [JsonPropertyName("pessoaId")]
-    public int PessoaId { get; set; }
-
     [JsonPropertyName("ativo")]
     public string Ativo { get; set; } = string.Empty;
 
@@ -21,6 +18,9 @@ public class InvestimentoInputDto
     [JsonPropertyName("tipo")]
     [JsonConverter(typeof(JsonStringEnumConverter))]
     public TipoInvestimento Tipo { get; set; }
+
+    [JsonPropertyName("dataAplicacao")]
+    public DateTime DataAplicacao { get; set; } = DateTime.UtcNow;
 }
 
 public class InvestimentoOutputDto

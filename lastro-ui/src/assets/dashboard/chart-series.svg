@@ -1,0 +1,23 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="646" height="178" viewBox="0 0 646 178" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="S&#195;&#169;ries">
+<rect id="Linha de refer&#195;&#170;ncia" x="4" width="638" height="1" fill="#E3E8E2"/>
+<rect id="Linha de refer&#195;&#170;ncia_2" x="4" y="41.5" width="638" height="1" fill="#E3E8E2"/>
+<rect id="Linha de refer&#195;&#170;ncia_3" x="4" y="83" width="638" height="1" fill="#E3E8E2"/>
+<rect id="Linha de refer&#195;&#170;ncia_4" x="4" y="124.5" width="638" height="1" fill="#E3E8E2"/>
+<rect id="Linha de refer&#195;&#170;ncia_5" x="4" y="166" width="638" height="1" fill="#E3E8E2"/>
+<path id="&#195;&#129;rea acumulada" d="M4 131.14L131.6 108.937L259.2 91.383L386.8 68.641L514.4 44.654L642 21.663V166H4V131.14Z" fill="url(#paint0_linear_0_24)"/>
+<path id="S&#195;&#169;rie principal" d="M4 131.14L131.6 108.937L259.2 91.383L386.8 68.641L514.4 44.654L642 21.663" stroke-width="2.5" stroke="#147D5A"/>
+<circle id="Ponto de dados" cx="4" cy="131.14" r="3" fill="white" stroke-width="2" stroke="#147D5A"/>
+<circle id="Ponto de dados_2" cx="131.6" cy="108.938" r="3" fill="white" stroke-width="2" stroke="#147D5A"/>
+<circle id="Ponto de dados_3" cx="259.2" cy="91.383" r="3" fill="white" stroke-width="2" stroke="#147D5A"/>
+<circle id="Ponto de dados_4" cx="386.8" cy="68.641" r="3" fill="white" stroke-width="2" stroke="#147D5A"/>
+<circle id="Ponto de dados_5" cx="514.4" cy="44.654" r="3" fill="white" stroke-width="2" stroke="#147D5A"/>
+<circle id="Ponto de dados_6" cx="642" cy="21.663" r="3" fill="white" stroke-width="2" stroke="#147D5A"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_24" x1="4" y1="21.663" x2="4" y2="166" gradientUnits="userSpaceOnUse">
+<stop stop-color="#BCE9CE" stop-opacity="0.458824"/>
+<stop offset="1" stop-color="#BCE9CE" stop-opacity="0.0196078"/>
+</linearGradient>
+</defs>
+</svg>
