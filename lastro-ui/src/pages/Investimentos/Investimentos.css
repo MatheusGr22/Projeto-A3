@@ -179,6 +179,9 @@
 }
 
 .investments-panel__heading h2 {
+  display: flex;
+  align-items: center;
+  gap: 6px;
   color: #182c28;
   font-size: 15px;
   font-weight: 600;
@@ -320,9 +323,34 @@
 }
 
 .investments-allocation__empty {
+  box-sizing: border-box;
+  display: flex;
   width: 120px;
   height: 120px;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
   border: 12px solid #edf0ec;
+  border-radius: 50%;
+  color: #53635c;
+  font-size: 9px;
+  line-height: 13px;
+  text-align: center;
+}
+
+.investments-type-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #32483f;
+  font-weight: 700;
+}
+
+.investments-type-badge__dot {
+  width: 8px;
+  height: 8px;
+  flex: 0 0 8px;
+  border: 1px solid rgb(24 44 40 / 12%);
   border-radius: 50%;
 }
 
@@ -400,25 +428,6 @@
   font-weight: 500;
 }
 
-.investments-risk {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  padding-top: 12px;
-  border-top: 1px solid #edf0ec;
-  color: #53635c;
-  font-size: 9px;
-}
-
-.investments-risk strong {
-  padding: 4px 8px;
-  border-radius: 20px;
-  background: #f0f3ee;
-  color: #78817c;
-  font-size: 9px;
-  font-weight: 500;
-}
 
 .investments-holdings {
   min-width: 0;
@@ -478,16 +487,23 @@
 
 .investments-table thead th {
   background: #fafbf9;
-  color: #78817c;
-  font-size: 8px;
-  font-weight: 400;
+  color: #32483f;
+  font-size: 9px;
+  font-weight: 700;
   text-transform: uppercase;
 }
 
 .investments-table tbody td {
   padding: 16px 16px;
-  color: #78817c;
+  color: #53635c;
   font-size: 11px;
+}
+
+.investments-table tbody td:nth-child(2),
+.investments-table tbody td:nth-child(3),
+.investments-table tbody td:nth-child(4) {
+  color: #182c28;
+  font-weight: 700;
 }
 
 .investments-table tbody td:first-child {

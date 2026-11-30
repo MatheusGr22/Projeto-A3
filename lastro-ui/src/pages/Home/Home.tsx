@@ -28,6 +28,7 @@ import {
 } from 'recharts';
 import { Link } from 'react-router-dom';
 import { Sidebar } from '../../components/Sibebar';
+import { ChartHelp } from '../../components/ChartHelp';
 import { useAuth } from '../../auth/useAuth';
 import { useDashboard, type IntervaloDashboard } from '../../services/dashboard';
 import { formatarValor, type Transacao } from '../../services/transacoes';
@@ -135,6 +136,16 @@ export function Home() {
   const chartDomain: [number, number] = chartMinimum === chartMaximum
     ? [Math.max(0, chartMinimum - 10000), chartMaximum + 10000]
     : [chartMinimum, chartMaximum];
+  const patrimonioVariacao = dados?.variacaoPatrimonio ?? 0;
+  const patrimonioDirecao = patrimonioVariacao > 0 ? 'crescendo' : patrimonioVariacao < 0 ? 'reduzindo' : 'estável';
+  const patrimonioTitulo = patrimonioDirecao === 'crescendo'
+    ? 'Seu patrimônio está crescendo'
+    : patrimonioDirecao === 'reduzindo'
+      ? 'Seu patrimônio está reduzindo'
+      : 'Seu patrimônio está estável';
+  const totalCategorias = categories.reduce((total, categoria) => total + categoria.valor, 0);
+  const patrimonioCor = patrimonioVariacao < 0 ? '#b74a4a' : '#14835e';
+  const patrimonioPreenchimento = patrimonioVariacao < 0 ? '#f4dddd' : '#dff2e7';
 
   return (
     <div className="lastro-dashboard">
@@ -181,6 +192,7 @@ export function Home() {
               </p>
             </div>
             <div className="dashboard-period-picker" aria-label="Selecionar período">
+              <span className="dashboard-period-label">Período</span>
               <button
                 type="button"
                 aria-label="Mês anterior"
@@ -249,7 +261,7 @@ export function Home() {
                 {isLoading ? '…' : error ? '—' : formatarValor(dados?.receitasMes ?? 0)}
               </p>
               <p className="summary-card__context">
-                {demo ? 'Salário + projetos freelance' : 'Entradas realizadas no mês'}
+                {demo ? 'Salário' : 'Entradas realizadas no mês'}
               </p>
             </article>
 
@@ -258,7 +270,7 @@ export function Home() {
                 <span>Despesas do mês</span>
                 <ArrowUpRight size={16} aria-hidden="true" />
               </div>
-              <p className="summary-card__value">
+              <p className="summary-card__value summary-card__value--expense">
                 {isLoading ? '…' : error ? '—' : formatarValor(dados?.despesasMes ?? 0)}
               </p>
               <p className={`summary-card__context${(dados?.variacaoOrcamento ?? 0) >= 0 ? ' summary-card__context--positive' : ''}`}>
@@ -273,7 +285,13 @@ export function Home() {
             <article className="dashboard-panel patrimony-panel" id="historico-financeiro">
               <div className="panel-heading">
                 <div>
-                  <h2>Seu patrimônio está crescendo</h2>
+                  <h2>
+                    {patrimonioTitulo}
+                    <ChartHelp
+                      title="Saldo em conta e patrimônio"
+                      description="Mostra a evolução do patrimônio somando saldos em contas e investimentos no período escolhido. Compare o primeiro e o último ponto para identificar crescimento, estabilidade ou redução."
+                    />
+                  </h2>
                   <p>Saldo em contas + investimentos</p>
                 </div>
                 <div className="range-switch" role="group" aria-label="Período do gráfico">
@@ -298,8 +316,8 @@ export function Home() {
               <div className="patrimony-summary">
                 <span>{isLoading ? '…' : error ? '—' : formatarValor(dados?.patrimonioTotal ?? 0)}</span>
                 {dados?.variacaoPatrimonio != null && (
-                  <span className="patrimony-summary__badge">
-                    + {formatarValor(dados.variacaoPatrimonio)} no período
+                  <span className={`patrimony-summary__badge${patrimonioVariacao < 0 ? ' is-negative' : ''}`}>
+                    {patrimonioVariacao >= 0 ? '↗ +' : '↘ −'} {formatarValor(Math.abs(dados.variacaoPatrimonio))} no período
                   </span>
                 )}
               </div>
@@ -352,12 +370,12 @@ export function Home() {
                       <Area
                         type="monotone"
                         dataKey="valor"
-                        stroke="#14835e"
+                        stroke={patrimonioCor}
                         strokeWidth={2.5}
-                        fill="#dff2e7"
+                        fill={patrimonioPreenchimento}
                         fillOpacity={0.75}
-                        dot={{ r: 3, fill: '#fff', stroke: '#14835e', strokeWidth: 2 }}
-                        activeDot={{ r: 5, fill: '#14835e', stroke: '#fff', strokeWidth: 2 }}
+                        dot={{ r: 3, fill: '#fff', stroke: patrimonioCor, strokeWidth: 2 }}
+                        activeDot={{ r: 5, fill: patrimonioCor, stroke: '#fff', strokeWidth: 2 }}
                       />
                     </AreaChart>
                   </ResponsiveContainer>
@@ -368,7 +386,13 @@ export function Home() {
             <article className="dashboard-panel expenses-panel">
               <div className="panel-heading">
                 <div>
-                  <h2>Para onde foi seu dinheiro</h2>
+                  <h2>
+                    Como suas despesas estão distribuídas
+                    <ChartHelp
+                      title="Distribuição das despesas"
+                      description="Mostra como o total gasto no mês foi dividido entre categorias. O valor ao lado de cada categoria indica quanto foi gasto, e o percentual mostra sua participação no total."
+                    />
+                  </h2>
                   <p>Despesas por categoria · {monthName(dados?.periodo)}</p>
                 </div>
               </div>
@@ -415,7 +439,10 @@ export function Home() {
                       <li key={category.categoria}>
                         <i style={{ backgroundColor: categoryColors[index % categoryColors.length] }} aria-hidden="true" />
                         <span>{category.categoria}</span>
-                        <strong>{new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 0 }).format(category.valor)}</strong>
+                        <strong>
+                          {formatarValor(category.valor)}
+                          <small>{totalCategorias > 0 ? `${((category.valor / totalCategorias) * 100).toLocaleString('pt-BR', { maximumFractionDigits: 1 })}% do total` : '0% do total'}</small>
+                        </strong>
                       </li>
                     ))}
                   </ul>

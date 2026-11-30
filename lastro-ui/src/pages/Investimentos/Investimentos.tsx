@@ -23,6 +23,7 @@ import {
   TrendingUp,
 } from 'lucide-react';
 import { Sidebar } from '../../components/Sibebar';
+import { ChartHelp } from '../../components/ChartHelp';
 import { useAuth } from '../../auth/useAuth';
 import bellIcon from '../../assets/dashboard/bell.svg';
 import indicatorIcon from '../../assets/dashboard/indicator.svg';
@@ -58,6 +59,13 @@ const assetFilters: Array<{ value: Investimento['tipo'] | 'Todos'; label: string
   { value: 'Criptomoedas', label: 'Cripto' },
 ];
 
+const coresTiposInvestimento: Record<Investimento['tipo'], string> = {
+  RendaFixa: '#2e7758',
+  Acoes: '#94b8a2',
+  FundosImobiliarios: '#c4d5c7',
+  Criptomoedas: '#d2a84a',
+};
+
 export function Investimentos() {
   const { user } = useAuth();
   const { investimentos, isLoading, error, reload } = useInvestimentos();
@@ -83,7 +91,7 @@ export function Investimentos() {
   const investimentosFiltrados = investimentos.filter(
     (item) => selectedType === 'Todos' || item.tipo === selectedType,
   );
-  const distribuicao = assetTypes.map((tipo, index) => {
+  const distribuicao = assetTypes.map((tipo) => {
     const total = investimentos
       .filter((item) => item.tipo === tipo)
       .reduce((sum, item) => sum + item.valorAplicado, 0);
@@ -91,7 +99,7 @@ export function Investimentos() {
       tipo,
       total,
       percentual: capitalAplicado > 0 ? (total / capitalAplicado) * 100 : 0,
-      cor: ['#2e7758', '#94b8a2', '#c4d5c7', '#d2bd8c'][index],
+      cor: coresTiposInvestimento[tipo],
     };
   });
   const datasInvestimentos = investimentos.map((item) => new Date(item.dataAplicacao));
@@ -294,8 +302,14 @@ export function Investimentos() {
             <article className="investments-panel investments-performance">
               <div className="investments-panel__heading">
                 <div>
-                  <h2>Consistência que rende</h2>
-                    <p>Rentabilidade estimada acumulada no período</p>
+                  <h2>
+                    Consistência que rende
+                    <ChartHelp
+                      title="Rentabilidade da carteira"
+                      description="Compara a rentabilidade estimada da sua carteira com o CDI no período selecionado. Quanto maior a linha, maior o resultado percentual estimado; as linhas permitem comparar os dois desempenhos."
+                    />
+                  </h2>
+                  <p>Rentabilidade estimada acumulada no período</p>
                 </div>
                 <div className="investments-periods" role="group" aria-label="Período do gráfico">
                   <button className={periodoGrafico === '6m' ? 'is-active' : ''} type="button" aria-pressed={periodoGrafico === '6m'} onClick={() => setPeriodoGrafico('6m')}>6 meses</button>
@@ -368,7 +382,13 @@ export function Investimentos() {
             <article className="investments-panel investments-allocation">
               <div className="investments-panel__heading">
                 <div>
-                  <h2>Uma carteira, diferentes caminhos</h2>
+                  <h2>
+                    Uma carteira, diferentes caminhos
+                    <ChartHelp
+                      title="Distribuição da carteira"
+                      description="Mostra como o capital aplicado está dividido por classe de ativo. Cada fatia representa uma parte da carteira em reais e a porcentagem informa sua participação no total."
+                    />
+                  </h2>
                   <p>Distribuição por classe de ativo</p>
                 </div>
               </div>
@@ -406,28 +426,35 @@ export function Investimentos() {
                       </PieChart>
                     </ResponsiveContainer>
                   ) : (
-                    <div className="investments-allocation__empty" />
+                    <div className="investments-allocation__empty" role="status">
+                      {isLoading
+                        ? 'Carregando sua carteira…'
+                        : error
+                          ? 'Não foi possível carregar a carteira.'
+                          : 'Nenhum aporte registrado. Adicione um investimento para visualizar a distribuição.'}
+                    </div>
                   )}
-                  <div className="investments-allocation__center">
-                    <span>SUA CARTEIRA</span>
-                    <strong>{isLoading ? '…' : error ? '—' : investimentos.length}</strong>
-                    <span>ativos</span>
-                  </div>
+                  {capitalAplicado > 0 && (
+                    <div className="investments-allocation__center">
+                      <span>SUA CARTEIRA</span>
+                        <strong>{investimentos.length}</strong>
+                        <span>ativos</span>
+                    </div>
+                  )}
                 </div>
                 <ul className="investments-allocation__legend">
                   {distribuicao.map(({ tipo, percentual, total, cor }) => (
                     <li key={tipo}>
-                      <span className="investments-allocation__dot" style={{ background: cor }} />
+                      <span
+                        className="investments-allocation__dot"
+                        style={{ backgroundColor: cor }}
+                        aria-hidden="true"
+                      />
                       <span>{nomeTipoInvestimento[tipo]}</span>
                       <strong>{isLoading ? '…' : error ? '—' : `${percentual.toLocaleString('pt-BR', { maximumFractionDigits: 1 })}% · ${formatarMoeda(total)}`}</strong>
                     </li>
                   ))}
                 </ul>
-              </div>
-
-              <div className="investments-risk">
-                <span>Seu perfil de investidor</span>
-                <strong>Indisponível</strong>
               </div>
             </article>
           </section>
@@ -478,7 +505,16 @@ export function Investimentos() {
                       <td>{formatarMoeda(item.valorAplicado)}</td>
                       <td>{formatarMoeda(item.rendimentoAnualEstimado)}</td>
                       <td>{item.taxaRendimento.toLocaleString('pt-BR')}%</td>
-                      <td>{nomeTipoInvestimento[item.tipo]}</td>
+                      <td>
+                        <span className="investments-type-badge">
+                          <i
+                            className="investments-type-badge__dot"
+                            style={{ backgroundColor: coresTiposInvestimento[item.tipo] }}
+                            aria-hidden="true"
+                          />
+                          {nomeTipoInvestimento[item.tipo]}
+                        </span>
+                      </td>
                       <td>{new Intl.DateTimeFormat('pt-BR').format(new Date(item.dataAplicacao))}</td>
                     </tr>
                   ))}
@@ -522,16 +558,16 @@ export function Investimentos() {
             </header>
             <label>
               Nome do ativo
-              <input required minLength={2} maxLength={120} value={form.ativo} onChange={(event) => setForm({ ...form, ativo: event.target.value })} />
+              <input required minLength={2} maxLength={120} placeholder="Digite o nome da aplicação" value={form.ativo} onChange={(event) => setForm({ ...form, ativo: event.target.value })} />
             </label>
             <div className="investments-modal__grid">
               <label>
                 Valor aplicado (R$)
-                <input required type="number" min="0.01" step="0.01" value={form.valorAplicado || ''} onChange={(event) => setForm({ ...form, valorAplicado: Number(event.target.value) })} />
+                <input required type="number" min="0.01" step="0.01" placeholder="Informe o valor aplicado" value={form.valorAplicado || ''} onChange={(event) => setForm({ ...form, valorAplicado: Number(event.target.value) })} />
               </label>
               <label>
                 Taxa anual (%)
-                <input required type="number" min="0" step="0.01" value={form.taxaRendimento || ''} onChange={(event) => setForm({ ...form, taxaRendimento: Number(event.target.value) })} />
+                <input required type="number" min="0" step="0.01" placeholder="Informe a taxa anual" value={form.taxaRendimento || ''} onChange={(event) => setForm({ ...form, taxaRendimento: Number(event.target.value) })} />
               </label>
             </div>
             <div className="investments-modal__grid">

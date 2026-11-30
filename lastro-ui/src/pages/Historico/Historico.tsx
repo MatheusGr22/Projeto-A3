@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { Menu } from 'lucide-react';
 import toast from 'react-hot-toast';
 import { Sidebar } from '../../components/Sibebar';
+import { ChartHelp } from '../../components/ChartHelp';
 import { useAuth } from '../../auth/useAuth';
 import {
   formatarMoeda,
@@ -10,7 +11,6 @@ import {
 } from '../../services/investimentos';
 import arrowDownLeftIcon from '../../assets/dashboard/arrow-down-left.svg';
 import bellIcon from '../../assets/dashboard/bell.svg';
-import calendarDaysIcon from '../../assets/dashboard/calendar-days.svg';
 import indicatorIcon from '../../assets/dashboard/indicator.svg';
 import walletIcon from '../../assets/dashboard/wallet.svg';
 import downloadIcon from '../../assets/historico/download.svg';
@@ -28,18 +28,36 @@ const currentDate = new Intl.DateTimeFormat('pt-BR', {
   year: 'numeric',
 }).format(today);
 
+function dataIso(data: Date) {
+  return `${data.getFullYear()}-${String(data.getMonth() + 1).padStart(2, '0')}-${String(data.getDate()).padStart(2, '0')}`;
+}
+
+function periodoPredefinido(opcao: '7d' | '30d' | 'mes' | '6m' | '12m' | 'ano') {
+  const fim = new Date();
+  let inicio = new Date(fim);
+
+  if (opcao === '7d') inicio.setDate(fim.getDate() - 6);
+  if (opcao === '30d') inicio.setDate(fim.getDate() - 29);
+  if (opcao === 'mes') inicio = new Date(fim.getFullYear(), fim.getMonth(), 1);
+  if (opcao === '6m') inicio = new Date(fim.getFullYear(), fim.getMonth() - 5, 1);
+  if (opcao === '12m') inicio = new Date(fim.getFullYear(), fim.getMonth() - 11, 1);
+  if (opcao === 'ano') inicio = new Date(fim.getFullYear(), 0, 1);
+
+  return { inicio: dataIso(inicio), fim: dataIso(fim) };
+}
+
 export function Historico() {
   const { user } = useAuth();
   const { investimentos, isLoading, error } = useInvestimentos();
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
-  const [inicioPeriodo, setInicioPeriodo] = useState('');
-  const [fimPeriodo, setFimPeriodo] = useState('');
+  const [periodoSelecionado, setPeriodoSelecionado] = useState<'7d' | '30d' | 'mes' | '6m' | '12m' | 'ano'>('6m');
+  const [inicioPeriodo, setInicioPeriodo] = useState(() => periodoPredefinido('6m').inicio);
+  const [fimPeriodo, setFimPeriodo] = useState(() => periodoPredefinido('6m').fim);
   const [agrupamento, setAgrupamento] = useState<'mensal' | 'trimestral' | 'anual'>('mensal');
   const menuTriggerRef = useRef<HTMLButtonElement>(null);
   const investimentosFiltrados = investimentos.filter((item) => {
-    const data = new Date(item.dataAplicacao);
-    const chave = `${data.getFullYear()}-${String(data.getMonth() + 1).padStart(2, '0')}`;
-    return (!inicioPeriodo || chave >= inicioPeriodo) && (!fimPeriodo || chave <= fimPeriodo);
+    const data = item.dataAplicacao.slice(0, 10);
+    return data >= inicioPeriodo && data <= fimPeriodo;
   });
   const capitalAplicado = investimentosFiltrados.reduce((total, item) => total + item.valorAplicado, 0);
   const rendimentoAnual = investimentosFiltrados.reduce(
@@ -176,24 +194,31 @@ export function Historico() {
 
           <section className="history-period" aria-label="Período da análise">
             <div className="history-period__range">
-              <label className="history-period__date">
-                <img src={calendarDaysIcon} alt="" />
-                <span>De</span>
-                <input type="month" aria-label="Mês inicial" value={inicioPeriodo} onChange={(event) => setInicioPeriodo(event.target.value)} />
-              </label>
-              <label className="history-period__date">
-                <img src={calendarDaysIcon} alt="" />
-                <span>Até</span>
-                <input type="month" aria-label="Mês final" value={fimPeriodo} onChange={(event) => setFimPeriodo(event.target.value)} />
-              </label>
-              <button
-                className="history-period__clear"
-                type="button"
-                disabled={!inicioPeriodo && !fimPeriodo}
-                onClick={() => { setInicioPeriodo(''); setFimPeriodo(''); }}
-              >
-                Limpar
-              </button>
+              <span className="history-period__label">Período</span>
+              <div className="history-period__quick" role="group" aria-label="Opções rápidas de período">
+                {([
+                  ['7d', 'Últimos 7 dias'],
+                  ['30d', 'Últimos 30 dias'],
+                  ['6m', 'Últimos 6 meses'],
+                  ['mes', 'Este mês'],
+                  ['ano', 'Este ano'],
+                ] as const).map(([opcao, label]) => (
+                  <button
+                    key={opcao}
+                    className={periodoSelecionado === opcao ? 'is-active' : ''}
+                    type="button"
+                    aria-pressed={periodoSelecionado === opcao}
+                    onClick={() => {
+                      const periodo = periodoPredefinido(opcao);
+                      setPeriodoSelecionado(opcao);
+                      setInicioPeriodo(periodo.inicio);
+                      setFimPeriodo(periodo.fim);
+                    }}
+                  >
+                    {label}
+                  </button>
+                ))}
+              </div>
             </div>
             <div className="range-switch" role="group" aria-label="Agrupamento do período">
               <button className={`range-switch__option${agrupamento === 'mensal' ? ' is-active' : ''}`} type="button" aria-pressed={agrupamento === 'mensal'} onClick={() => setAgrupamento('mensal')}>
@@ -253,8 +278,14 @@ export function Historico() {
             <article className="dashboard-panel history-chart-panel">
               <div className="panel-heading">
                 <div>
-                  <h2>Aportes ao longo do tempo</h2>
-                  <p>Aplicações registradas · valores em reais</p>
+                  <h2>
+                    Evolução dos aportes ao longo do tempo
+                    <ChartHelp
+                      title="Aportes ao longo do tempo"
+                      description="Mostra o total destinado a novos investimentos em cada mês. Cada barra representa o valor aplicado naquele período; use a barra mais alta para identificar o maior volume mensal de aportes."
+                    />
+                  </h2>
+                  <p>Valores aplicados em cada mês · período selecionado em reais</p>
                 </div>
                 <div className="range-switch" role="group" aria-label="Dados do gráfico">
                   <button className="range-switch__option is-active" type="button" disabled aria-pressed="true">

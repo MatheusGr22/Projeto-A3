@@ -524,10 +524,10 @@ export function Transacoes() {
         <div className="transactions-modal-backdrop" onMouseDown={(event) => { if (event.target === event.currentTarget && !salvando) setModalAberto(false); }}>
           <form className="transactions-modal" role="dialog" aria-modal="true" aria-labelledby="transactions-modal-title" onSubmit={(event) => void salvar(event)}>
             <header><div><h2 id="transactions-modal-title">{transacaoEditando ? 'Editar transação' : 'Nova transação'}</h2><p>Preencha os dados da movimentação.</p></div><button type="button" aria-label="Fechar" onClick={() => setModalAberto(false)}><X size={19} aria-hidden="true" /></button></header>
-            <label>Descrição<input required minLength={2} maxLength={120} value={form.descricao} onChange={(event) => setForm({ ...form, descricao: event.target.value })} /></label>
-            <label>Detalhe (opcional)<input maxLength={180} value={form.detalhe} onChange={(event) => setForm({ ...form, detalhe: event.target.value })} /></label>
+            <label>Descrição<input required minLength={2} maxLength={120} placeholder="Ex.: Pagamento do aluguel" value={form.descricao} onChange={(event) => setForm({ ...form, descricao: event.target.value })} /></label>
+            <label>Detalhe (opcional)<input maxLength={180} placeholder="Adicione uma descrição (opcional)" value={form.detalhe} onChange={(event) => setForm({ ...form, detalhe: event.target.value })} /></label>
             <div className="transactions-modal__grid">
-              <label>Valor (R$)<input required type="number" min="0.01" step="0.01" value={form.valor || ''} onChange={(event) => setForm({ ...form, valor: Number(event.target.value) })} /></label>
+              <label>Valor (R$)<input required type="number" min="0.01" step="0.01" placeholder="Informe o valor" value={form.valor || ''} onChange={(event) => setForm({ ...form, valor: Number(event.target.value) })} /></label>
               <label>Data<input required type="date" value={form.data} onChange={(event) => setForm({ ...form, data: event.target.value })} /></label>
             </div>
             <div className="transactions-modal__grid">
@@ -535,8 +535,8 @@ export function Transacoes() {
               <label>Status<select value={form.status} onChange={(event) => setForm({ ...form, status: event.target.value as StatusTransacao })}><option value="Pago">Pago</option><option value="Recebido">Recebido</option><option value="Transferido">Transferido</option><option value="Pendente">Pendente</option></select></label>
             </div>
             <div className="transactions-modal__grid">
-              <label>Categoria<input required minLength={2} maxLength={60} list="transactions-categories" value={form.categoria} onChange={(event) => setForm({ ...form, categoria: event.target.value })} /><datalist id="transactions-categories">{categorias.map((item) => <option key={item} value={item} />)}</datalist></label>
-              <label>Conta<input required minLength={2} maxLength={60} list="transactions-accounts" value={form.conta} onChange={(event) => setForm({ ...form, conta: event.target.value })} /><datalist id="transactions-accounts">{contas.map((item) => <option key={item} value={item} />)}</datalist></label>
+              <label>Categoria<input required minLength={2} maxLength={60} list="transactions-categories" placeholder="Selecione uma categoria" value={form.categoria} onChange={(event) => setForm({ ...form, categoria: event.target.value })} /><datalist id="transactions-categories">{categorias.map((item) => <option key={item} value={item} />)}</datalist></label>
+              <label>Conta<input required minLength={2} maxLength={60} list="transactions-accounts" placeholder="Digite ou selecione uma conta" value={form.conta} onChange={(event) => setForm({ ...form, conta: event.target.value })} /><datalist id="transactions-accounts">{contas.map((item) => <option key={item} value={item} />)}</datalist></label>
             </div>
             {erro && <p className="transactions-error" role="alert">{erro}</p>}
             <footer><button className="transactions-button transactions-button--secondary" type="button" onClick={() => setModalAberto(false)}>Cancelar</button><button className="transactions-button transactions-button--primary" type="submit" disabled={salvando}>{salvando ? 'Salvando…' : 'Salvar transação'}</button></footer>

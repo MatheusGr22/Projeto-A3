@@ -149,7 +149,7 @@ export function Login() {
                     type="email"
                     required
                     autoComplete="username"
-                    placeholder="marina.costa@email.com"
+                    placeholder="Digite seu e-mail"
                     value={email}
                     aria-invalid={Boolean(errors.email)}
                     aria-describedby={errors.email ? 'login-email-error' : undefined}
@@ -179,7 +179,7 @@ export function Login() {
                     type={showPassword ? 'text' : 'password'}
                     required
                     autoComplete="current-password"
-                    placeholder="••••••••••••"
+                    placeholder="Digite sua senha"
                     value={password}
                     aria-invalid={Boolean(errors.password)}
                     aria-describedby={errors.password ? 'login-password-error' : undefined}
