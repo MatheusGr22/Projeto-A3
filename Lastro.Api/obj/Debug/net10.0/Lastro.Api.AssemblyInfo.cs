@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Lastro.Api")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+e0a2a33000f715a0abbea429e13cf4339e99301d")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+2546c7ece82def73e420c928cbcabe3f0e7a7cd6")]
 [assembly: System.Reflection.AssemblyProductAttribute("Lastro.Api")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Lastro.Api")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
