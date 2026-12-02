@@ -4,12 +4,10 @@ import { useAuth } from '../auth/useAuth';
 import {
   ArrowLeftRight,
   ChartNoAxesCombined,
-  ChevronsUpDown,
+  ChevronLeft,
   CircleHelp,
   LayoutDashboard,
   LogOut,
-  PanelLeftClose,
-  PanelLeftOpen,
   ShieldCheck,
   Sprout,
 } from 'lucide-react';
@@ -39,8 +37,20 @@ export const Sidebar: FC<SidebarProps> = ({ isMobileOpen, onMobileClose }) => {
   const location = useLocation();
   const navigate = useNavigate();
   const { user, logout } = useAuth();
-  const [isDesktopCollapsed, setIsDesktopCollapsed] = useState(false);
-  const [isTabletExpanded, setIsTabletExpanded] = useState(false);
+  const [isDesktopCollapsed, setIsDesktopCollapsed] = useState(() => {
+    try {
+      return window.localStorage.getItem('lastro:sidebar-collapsed') === 'true';
+    } catch {
+      return false;
+    }
+  });
+  const [isTabletExpanded, setIsTabletExpanded] = useState(() => {
+    try {
+      return window.localStorage.getItem('lastro:tablet-sidebar-expanded') === 'true';
+    } catch {
+      return false;
+    }
+  });
   const [logoutError, setLogoutError] = useState('');
   const activeHref = getActiveHref(location.pathname);
   const initials = user?.nome.trim().charAt(0).toLocaleUpperCase('pt-BR') ?? 'U';
@@ -98,41 +108,51 @@ export const Sidebar: FC<SidebarProps> = ({ isMobileOpen, onMobileClose }) => {
         />
       )}
       <aside id="lastro-sidebar-panel" className={sidebarClasses} aria-label="Menu lateral">
+        <button
+          className="lastro-sidebar__collapse-toggle"
+          type="button"
+          aria-label={isExpanded ? 'Minimizar menu' : 'Expandir menu'}
+          title={isExpanded ? 'Minimizar menu' : 'Expandir menu'}
+          aria-expanded={isExpanded}
+          aria-controls="lastro-sidebar-navigation"
+          onClick={() => {
+            if (window.matchMedia('(min-width: 641px) and (max-width: 1024px)').matches) {
+              setIsTabletExpanded((expanded) => {
+                const next = !expanded;
+                try {
+                  window.localStorage.setItem('lastro:tablet-sidebar-expanded', String(next));
+                } catch {
+                  // Preserve the state for this session if storage is unavailable.
+                }
+                return next;
+              });
+            } else {
+              setIsDesktopCollapsed((collapsed) => {
+                const next = !collapsed;
+                try {
+                  window.localStorage.setItem('lastro:sidebar-collapsed', String(next));
+                } catch {
+                  // Preserve the state for this session if storage is unavailable.
+                }
+                return next;
+              });
+            }
+          }}
+        >
+          <ChevronLeft className="lastro-sidebar__collapse-icon" size={16} aria-hidden="true" />
+        </button>
         <div className="lastro-sidebar__content">
           <div className="lastro-sidebar__menu">
             <div className="lastro-sidebar__brand-row">
               <Link className="lastro-sidebar__brand" to="/" aria-label="Lastro, início">
+                <span className="lastro-sidebar__brand-mark" aria-hidden="true">
+                  <i />
+                  <i />
+                  <i />
+                </span>
                 <img src={logoImage} alt="lastro" />
               </Link>
-              <button
-                className="lastro-sidebar__collapse-toggle"
-                type="button"
-                aria-label="Expandir ou recolher menu lateral"
-                aria-expanded={isExpanded}
-                aria-controls="lastro-sidebar-navigation"
-                onClick={() => {
-                  if (window.matchMedia('(min-width: 641px) and (max-width: 1024px)').matches) {
-                    setIsTabletExpanded((expanded) => !expanded);
-                  } else {
-                    setIsDesktopCollapsed((collapsed) => !collapsed);
-                  }
-                }}
-              >
-                {!isExpanded ? (
-                  <PanelLeftOpen size={18} aria-hidden="true" />
-                ) : (
-                  <PanelLeftClose size={18} aria-hidden="true" />
-                )}
-              </button>
             </div>
-
-            <section className="lastro-sidebar__space" aria-label="Espaço pessoal">
-              <span className="lastro-sidebar__eyebrow">ESPAÇO PESSOAL</span>
-              <button className="lastro-sidebar__account" type="button" aria-label="Selecionar espaço">
-                <span>Minhas finanças</span>
-                <ChevronsUpDown size={14} strokeWidth={1} aria-hidden="true" />
-              </button>
-            </section>
 
             <nav
               id="lastro-sidebar-navigation"
@@ -150,6 +170,9 @@ export const Sidebar: FC<SidebarProps> = ({ isMobileOpen, onMobileClose }) => {
                         className={`lastro-sidebar__nav-item${isActive ? ' lastro-sidebar__nav-item--active' : ''}`}
                         to={href}
                         aria-current={isActive ? 'page' : undefined}
+                        aria-label={label}
+                        title={!isExpanded ? label : undefined}
+                        data-tooltip={!isExpanded ? label : undefined}
                         onClick={onMobileClose}
                       >
                         <Icon size={18} strokeWidth={1} aria-hidden="true" />

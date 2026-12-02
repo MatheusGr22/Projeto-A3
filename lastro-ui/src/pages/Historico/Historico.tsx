@@ -4,6 +4,7 @@ import toast from 'react-hot-toast';
 import { Sidebar } from '../../components/Sibebar';
 import { ChartHelp } from '../../components/ChartHelp';
 import { useAuth } from '../../auth/useAuth';
+import { useCountUp } from '../../hooks/useCountUp';
 import {
   formatarMoeda,
   nomeTipoInvestimento,
@@ -65,6 +66,10 @@ export function Historico() {
     0,
   );
   const taxaMediaAnual = capitalAplicado > 0 ? (rendimentoAnual / capitalAplicado) * 100 : 0;
+  const capitalAnimado = useCountUp(capitalAplicado, !isLoading && !error);
+  const ativosAnimados = useCountUp(investimentosFiltrados.length, !isLoading && !error);
+  const rendimentoAnimado = useCountUp(rendimentoAnual, !isLoading && !error);
+  const taxaAnimada = useCountUp(taxaMediaAnual, !isLoading && !error);
   const maiorAporte = [...investimentosFiltrados].sort((a, b) => b.valorAplicado - a.valorAplicado)[0];
   const aportesPorMes = new Map<string, { mes: string; total: number; quantidade: number }>();
 
@@ -239,7 +244,7 @@ export function Historico() {
                 <span>Capital aplicado</span>
                 <img src={arrowDownLeftIcon} alt="" />
               </div>
-              <p className="summary-card__value">{isLoading ? '…' : error ? '—' : formatarMoeda(capitalAplicado)}</p>
+              <p className="summary-card__value">{isLoading ? '…' : error ? '—' : formatarMoeda(capitalAnimado)}</p>
               <p className="summary-card__context">Soma dos aportes cadastrados</p>
             </article>
 
@@ -248,7 +253,7 @@ export function Historico() {
                 <span>Ativos registrados</span>
                 <img src={walletIcon} alt="" />
               </div>
-              <p className="summary-card__value">{isLoading ? '…' : error ? '—' : investimentosFiltrados.length}</p>
+              <p className="summary-card__value">{isLoading ? '…' : error ? '—' : Math.round(ativosAnimados)}</p>
               <p className="summary-card__context">Na sua carteira</p>
             </article>
 
@@ -257,7 +262,7 @@ export function Historico() {
                 <span>Rendimento anual estimado</span>
                 <img src={walletIcon} alt="" />
               </div>
-              <p className="summary-card__value">{isLoading ? '…' : error ? '—' : formatarMoeda(rendimentoAnual)}</p>
+              <p className="summary-card__value">{isLoading ? '…' : error ? '—' : formatarMoeda(rendimentoAnimado)}</p>
               <p className="summary-card__context">Estimativa, não rendimento realizado</p>
             </article>
 
@@ -266,7 +271,7 @@ export function Historico() {
                 <span>Taxa anual média</span>
                 <img src={piggyBankIcon} alt="" />
               </div>
-              <p className="summary-card__value">{isLoading ? '…' : error ? '—' : `${taxaMediaAnual.toLocaleString('pt-BR', { maximumFractionDigits: 2 })}%`}</p>
+              <p className="summary-card__value">{isLoading ? '…' : error ? '—' : `${taxaAnimada.toLocaleString('pt-BR', { maximumFractionDigits: 2 })}%`}</p>
               <p className="summary-card__context">Ponderada pelo capital aplicado</p>
             </article>
           </section>

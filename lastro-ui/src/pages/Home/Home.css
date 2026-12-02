@@ -2,7 +2,8 @@
   display: flex;
   min-height: 100vh;
   width: 100%;
-  overflow-x: clip;
+  align-items: flex-start;
+  overflow-x: visible;
   background: #f8faf8;
   color: #182c28;
   font-family: Inter, Arial, sans-serif;
@@ -91,20 +92,146 @@
   cursor: pointer;
 }
 
+.dashboard-privacy-toggle {
+  display: flex;
+  width: 32px;
+  height: 32px;
+  flex: 0 0 32px;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 1px solid #e3e8e2;
+  border-radius: 9px;
+  background: #fff;
+  color: #53635c;
+  cursor: pointer;
+  transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
+}
+
+.dashboard-privacy-toggle:hover {
+  border-color: #cfdacf;
+  background: #f4f7f4;
+  color: #147d5a;
+}
+
+.dashboard-privacy-toggle:focus-visible {
+  outline: 2px solid #147d5a;
+  outline-offset: 3px;
+}
+
 .dashboard-notifications img {
   width: 18px;
   height: 18px;
+}
+
+.dashboard-notifications-backdrop {
+  position: fixed;
+  z-index: 55;
+  inset: 0;
+  border: 0;
+  background: rgb(12 33 27 / 18%);
+}
+
+.dashboard-notifications-drawer {
+  position: fixed;
+  z-index: 56;
+  top: 0;
+  right: 0;
+  width: min(360px, calc(100vw - 24px));
+  height: 100dvh;
+  box-sizing: border-box;
+  border-left: 1px solid #dfe7e2;
+  background: #fff;
+  box-shadow: -12px 0 32px rgb(16 43 37 / 12%);
+  animation: notifications-drawer-in 220ms ease-out both;
+}
+
+@keyframes notifications-drawer-in {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+
+.dashboard-notifications-drawer header {
+  display: flex;
+  min-height: 76px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+  border-bottom: 1px solid #edf1ed;
+}
+
+.dashboard-notifications-drawer header h2,
+.dashboard-notifications-drawer header p {
+  margin: 0;
+}
+
+.dashboard-notifications-drawer header h2 {
+  font-size: 17px;
+}
+
+.dashboard-notifications-drawer header p {
+  margin-top: 4px;
+  color: #78817c;
+  font-size: 11px;
+}
+
+.dashboard-notifications-drawer header button {
+  width: 32px;
+  height: 32px;
+  border: 1px solid #dfe7e2;
+  border-radius: 8px;
+  background: #fff;
+  color: #53635c;
+  cursor: pointer;
+  font-size: 18px;
+}
+
+.dashboard-notifications-empty {
+  display: flex;
+  min-height: 260px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 20px;
+  text-align: center;
+}
+
+.dashboard-notifications-empty span {
+  display: grid;
+  width: 48px;
+  height: 48px;
+  place-items: center;
+  border-radius: 12px;
+  background: #edf6f1;
+}
+
+.dashboard-notifications-empty span img {
+  width: 22px;
+  height: 22px;
+}
+
+.dashboard-notifications-empty strong {
+  color: #182c28;
+  font-size: 13px;
+}
+
+.dashboard-notifications-empty p {
+  margin: 0;
+  color: #78817c;
+  font-size: 11px;
 }
 
 .dashboard-content {
   box-sizing: border-box;
   display: flex;
   width: 100%;
-  max-width: 1400px;
+  max-width: 1280px;
   flex: 1 0 auto;
   flex-direction: column;
   gap: 24px;
   align-self: center;
+  margin-inline: auto;
   padding: 32px 36px 24px;
 }
 
@@ -156,6 +283,657 @@
   flex: 0 0 auto;
   align-items: center;
   gap: 6px;
+}
+
+.dashboard-welcome__actions {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 10px;
+}
+
+.dashboard-account-picker {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.dashboard-account-picker__control {
+  position: relative;
+  display: flex;
+  height: 42px;
+  min-width: 168px;
+  align-items: center;
+  gap: 7px;
+  box-sizing: border-box;
+  padding: 0 10px;
+  border: 1px solid #e3e8e2;
+  border-radius: 10px;
+  background: #fff;
+  color: #53635c;
+}
+
+.account-avatar {
+  display: inline-flex;
+  width: 24px;
+  height: 24px;
+  flex: 0 0 24px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.dashboard-account-picker__trigger {
+  display: flex;
+  min-width: 118px;
+  height: 40px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  border: 0;
+  background: transparent;
+  color: #182c28;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.dashboard-account-picker__menu {
+  position: absolute;
+  z-index: 35;
+  top: calc(100% + 7px);
+  left: 0;
+  width: 220px;
+  box-sizing: border-box;
+  padding: 5px;
+  border: 1px solid #dfe7e2;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 12px 28px rgb(16 43 37 / 14%);
+}
+
+.dashboard-account-picker__menu button {
+  display: flex;
+  width: 100%;
+  min-height: 38px;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 8px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: #53635c;
+  font: inherit;
+  font-size: 12px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.dashboard-account-picker__menu button > span:nth-child(2) {
+  min-width: 0;
+  flex: 1;
+}
+
+.dashboard-account-picker__menu button:hover,
+.dashboard-account-picker__menu button.is-active {
+  background: #edf6f1;
+  color: #147d5a;
+}
+
+.dashboard-account-picker__item {
+  display: flex;
+  align-items: center;
+  border-radius: 8px;
+}
+
+.dashboard-account-picker__item.is-active {
+  background: #edf6f1;
+}
+
+.dashboard-account-picker__select {
+  display: flex;
+  min-width: 0;
+  min-height: 38px;
+  flex: 1;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 8px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: #53635c;
+  font: inherit;
+  font-size: 12px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.dashboard-account-picker__select > span:nth-child(2) {
+  min-width: 0;
+  flex: 1;
+}
+
+.dashboard-account-picker__manage {
+  width: 28px;
+  height: 28px;
+  flex: 0 0 28px;
+  display: grid;
+  margin-right: 5px;
+  place-items: center;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: #78817c;
+  cursor: pointer;
+}
+
+.dashboard-account-picker__manage:hover {
+  background: #dfeee5;
+  color: #147d5a;
+}
+
+.dashboard-account-picker__add,
+.dashboard-custom-select__add {
+  border-top: 1px solid #edf1ed;
+  border-radius: 0 0 8px 8px !important;
+  color: #147d5a !important;
+  font-weight: 700;
+}
+
+.lastro-dashboard select {
+  border-radius: 9px;
+  border-color: #dfe5df;
+  background-color: #fff;
+}
+
+.dashboard-month,
+.dashboard-transaction-modal select,
+.dashboard-account-modal input,
+.dashboard-transaction-modal input,
+.dashboard-account-picker__control,
+.transactions-select,
+.transactions-modal select,
+.transactions-modal input,
+.investments-modal select,
+.investments-modal input,
+.history-period-picker,
+.history-filter select {
+  border-radius: 9px;
+}
+
+.dashboard-account-picker__new {
+  display: flex;
+  min-width: 42px;
+  height: 42px;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 0 10px;
+  border: 1px solid #e3e8e2;
+  border-radius: 10px;
+  background: #fff;
+  color: #147d5a;
+  cursor: pointer;
+}
+
+.dashboard-account-picker__new span {
+  display: inline;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.dashboard-account-modal-backdrop {
+  position: fixed;
+  z-index: 60;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgb(12 33 27 / 48%);
+}
+
+.dashboard-account-modal {
+  box-sizing: border-box;
+  display: flex;
+  width: min(100%, 420px);
+  flex-direction: column;
+  gap: 14px;
+  padding: 22px;
+  border: 1px solid #dfe7e2;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 20px 60px rgb(16 43 37 / 20%);
+}
+
+.dashboard-account-modal header,
+.dashboard-account-modal footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.dashboard-account-modal header h2,
+.dashboard-account-modal header p {
+  margin: 0;
+}
+
+.dashboard-account-modal header h2 {
+  font-size: 18px;
+}
+
+.dashboard-account-modal header p {
+  margin-top: 4px;
+  color: #66746e;
+  font-size: 11px;
+}
+
+.dashboard-account-modal header button {
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 8px;
+  background: #f2f5f2;
+  color: #53635c;
+  cursor: pointer;
+  font-size: 18px;
+}
+
+.dashboard-account-modal > label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  color: #53635c;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.dashboard-account-modal input {
+  box-sizing: border-box;
+  width: 100%;
+  height: 40px;
+  border: 1px solid #dfe7e2;
+  border-radius: 9px;
+  padding: 0 10px;
+  outline: none;
+  color: #182c28;
+  font: inherit;
+  font-size: 12px;
+}
+
+.dashboard-account-modal input:focus {
+  border-color: #147d5a;
+}
+
+.dashboard-account-modal__colors {
+  display: flex;
+  gap: 8px;
+}
+
+.dashboard-account-modal__colors button {
+  width: 28px;
+  height: 28px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  cursor: pointer;
+  box-shadow: 0 0 0 1px #dfe7e2;
+}
+
+.dashboard-account-modal__colors button.is-active {
+  box-shadow: 0 0 0 2px #147d5a;
+}
+
+.dashboard-account-modal footer {
+  justify-content: flex-end;
+  margin-top: 4px;
+}
+
+.dashboard-account-modal footer button {
+  min-height: 38px;
+  border: 1px solid #dfe7e2;
+  border-radius: 9px;
+  padding: 0 12px;
+  background: #fff;
+  color: #53635c;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.dashboard-account-modal footer button[type="submit"] {
+  border-color: #147d5a;
+  background: #147d5a;
+  color: #fff;
+}
+
+.dashboard-account-modal__delete {
+  margin-right: auto;
+  border-color: #e9caca !important;
+  color: #a43838 !important;
+}
+
+.dashboard-confirm-backdrop {
+  position: fixed;
+  z-index: 70;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgb(12 33 27 / 48%);
+}
+
+.dashboard-confirm-modal {
+  width: min(100%, 390px);
+  box-sizing: border-box;
+  padding: 22px;
+  border: 1px solid #dfe7e2;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 20px 60px rgb(16 43 37 / 20%);
+}
+
+.dashboard-confirm-modal h2,
+.dashboard-confirm-modal p {
+  margin: 0;
+}
+
+.dashboard-confirm-modal p {
+  margin-top: 8px;
+  color: #66746e;
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.dashboard-confirm-modal footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 18px;
+}
+
+.dashboard-confirm-modal footer button {
+  min-height: 38px;
+  border: 1px solid #dfe7e2;
+  border-radius: 9px;
+  padding: 0 12px;
+  background: #fff;
+  color: #53635c;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.dashboard-confirm-modal footer button.is-danger {
+  border-color: #a43838;
+  background: #a43838;
+  color: #fff;
+}
+
+.dashboard-transaction-modal-backdrop {
+  position: fixed;
+  z-index: 60;
+  inset: 0;
+  display: grid;
+  overflow-y: auto;
+  place-items: center;
+  padding: 20px;
+  background: rgb(12 33 27 / 48%);
+}
+
+.dashboard-transaction-modal {
+  box-sizing: border-box;
+  display: flex;
+  width: min(100%, 520px);
+  flex-direction: column;
+  gap: 14px;
+  padding: 22px;
+  border: 1px solid #dfe7e2;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 20px 60px rgb(16 43 37 / 20%);
+}
+
+.dashboard-transaction-modal header,
+.dashboard-transaction-modal footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.dashboard-transaction-modal header h2,
+.dashboard-transaction-modal header p,
+.dashboard-transaction-modal label {
+  margin: 0;
+}
+
+.dashboard-transaction-modal header h2 {
+  font-size: 18px;
+}
+
+.dashboard-transaction-modal header p {
+  margin-top: 4px;
+  color: #66746e;
+  font-size: 11px;
+}
+
+.dashboard-transaction-modal header button {
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 8px;
+  background: #f2f5f2;
+  color: #53635c;
+  cursor: pointer;
+  font-size: 18px;
+}
+
+.dashboard-transaction-modal > label,
+.dashboard-transaction-modal__grid > label,
+.dashboard-transaction-modal__account label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  color: #53635c;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.dashboard-transaction-modal input,
+.dashboard-transaction-modal select {
+  box-sizing: border-box;
+  width: 100%;
+  height: 40px;
+  border: 1px solid #dfe7e2;
+  border-radius: 9px;
+  padding: 0 10px;
+  outline: none;
+  background: #fff;
+  color: #182c28;
+  font: inherit;
+  font-size: 12px;
+}
+
+.dashboard-transaction-modal input:focus,
+.dashboard-transaction-modal select:focus {
+  border-color: #147d5a;
+}
+
+.dashboard-transaction-modal__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.dashboard-transaction-modal__account {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 9px;
+}
+
+.dashboard-custom-select {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 6px;
+  color: #53635c;
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.dashboard-custom-select__trigger {
+  box-sizing: border-box;
+  display: flex;
+  width: 100%;
+  min-height: 40px;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 10px;
+  border: 1px solid #dfe5df;
+  border-radius: 9px;
+  background: #fff;
+  color: #182c28;
+  font: inherit;
+  font-size: 12px;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.dashboard-custom-select__trigger:hover,
+.dashboard-custom-select__trigger:focus-visible {
+  border-color: #147d5a;
+  box-shadow: 0 0 0 3px rgb(20 131 94 / 9%);
+  outline: none;
+}
+
+.dashboard-custom-select__trigger > span:nth-last-child(2),
+.dashboard-custom-select__trigger > span:first-child {
+  min-width: 0;
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dashboard-custom-select__trigger > svg:last-child {
+  margin-left: auto;
+  color: #78817c;
+}
+
+.dashboard-custom-select__menu {
+  position: absolute;
+  z-index: 40;
+  top: calc(100% + 6px);
+  left: 0;
+  width: 100%;
+  box-sizing: border-box;
+  overflow: hidden;
+  padding: 5px;
+  border: 1px solid #dfe7e2;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 12px 28px rgb(16 43 37 / 14%);
+}
+
+.dashboard-custom-select__menu button {
+  display: flex;
+  width: 100%;
+  min-height: 38px;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 8px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: #53635c;
+  font: inherit;
+  font-size: 12px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.dashboard-custom-select__menu button > span:nth-child(2),
+.dashboard-custom-select__menu button > span:first-child:not(.account-avatar) {
+  min-width: 0;
+  flex: 1;
+}
+
+.dashboard-custom-select__menu button:hover,
+.dashboard-custom-select__menu button.is-active {
+  background: #edf6f1;
+  color: #147d5a;
+}
+
+.dashboard-transaction-modal__account button {
+  min-height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  border: 1px solid #dfe7e2;
+  border-radius: 9px;
+  background: #f7faf7;
+  color: #147d5a;
+  font: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.dashboard-transaction-modal footer {
+  justify-content: flex-end;
+  margin-top: 4px;
+}
+
+.dashboard-transaction-modal footer button {
+  min-height: 38px;
+  border: 1px solid #dfe7e2;
+  border-radius: 9px;
+  padding: 0 12px;
+  background: #fff;
+  color: #53635c;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.dashboard-transaction-modal footer button[type="submit"] {
+  border-color: #147d5a;
+  background: #147d5a;
+  color: #fff;
+}
+
+.dashboard-new-transaction {
+  box-sizing: border-box;
+  display: inline-flex;
+  height: 42px;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 0 14px;
+  border-radius: 9px;
+  background: #147d5a;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 15px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.dashboard-new-transaction:hover {
+  background: #106b4d;
 }
 
 .dashboard-period-label {
@@ -256,7 +1034,7 @@
   color: #bce9ce;
 }
 
-.summary-card__label img {
+.summary-card__label svg {
   width: 17px;
   height: 17px;
   flex: 0 0 17px;
@@ -282,18 +1060,46 @@
 }
 
 .summary-card__value--expense {
-  color: #a43e3e;
+  color: #b74a4a;
 }
 
 .summary-card__context {
-  color: #78817c;
-  font-size: 11px;
-  line-height: 14px;
+  color: #66746e;
+  font-size: 13px;
+  line-height: 16px;
   white-space: nowrap;
 }
 
 .summary-card__context--positive {
   color: #147d5a;
+}
+
+.summary-card__empty {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 5px;
+  margin-top: auto;
+  color: #66746e;
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.summary-card__empty span {
+  white-space: nowrap;
+}
+
+.summary-card__empty a {
+  width: fit-content;
+  color: #147d5a;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 14px;
+  text-decoration: none;
+}
+
+.summary-card__empty a:hover {
+  text-decoration: underline;
 }
 
 .summary-card--featured .summary-card__context {
@@ -317,6 +1123,7 @@
 
 .dashboard-panels--activity {
   min-height: 321px;
+  align-items: start;
 }
 
 .dashboard-panel {
@@ -362,11 +1169,22 @@
   gap: 6px;
 }
 
+.expenses-panel .panel-heading h2 {
+  display: block;
+}
+
+.expenses-panel__title-tail {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
 .panel-heading p {
   margin-top: 5px;
-  color: #78817c;
-  font-size: 11px;
-  line-height: 14px;
+  color: #66746e;
+  font-size: 13px;
+  line-height: 16px;
 }
 
 .range-switch {
@@ -460,6 +1278,54 @@
 
 .dashboard-empty-state--expenses {
   min-height: 110px;
+}
+
+.dashboard-empty-state--transactions {
+  min-height: 130px;
+  flex-direction: column;
+  gap: 6px;
+  padding: 14px;
+  background: #f8faf8;
+}
+
+.dashboard-empty-state__icon {
+  display: flex;
+  width: 42px;
+  height: 42px;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 2px;
+  border-radius: 12px;
+  background: #e6f4ee;
+  color: #147d5a;
+}
+
+.dashboard-empty-state--transactions strong {
+  color: #182c28;
+  font-size: 13px;
+  line-height: 16px;
+}
+
+.dashboard-empty-state--transactions p {
+  margin: 0;
+  color: #66746e;
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.dashboard-empty-state__action {
+  display: inline-flex;
+  min-height: 30px;
+  align-items: center;
+  gap: 5px;
+  margin-top: 4px;
+  padding: 0 9px;
+  border-radius: 8px;
+  background: #147d5a;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  text-decoration: none;
 }
 
 .dashboard-recent-investments {
@@ -616,14 +1482,16 @@
 
 .expenses-donut__center {
   position: absolute;
-  top: 36.72%;
-  left: 11.72%;
+  top: 50%;
+  left: 50%;
   display: flex;
-  width: 76.56%;
+  width: 60%;
+  box-sizing: border-box;
   flex-direction: column;
   align-items: center;
   gap: 4px;
   text-align: center;
+  transform: translate(-50%, -50%);
 }
 
 .expenses-donut__center span {
@@ -634,13 +1502,13 @@
 }
 
 .expenses-donut__center strong {
+  display: block;
+  width: 100%;
   color: #182c28;
   max-width: 100%;
-  overflow: hidden;
   font-size: 16px;
   font-weight: 600;
   line-height: 22px;
-  text-overflow: ellipsis;
   white-space: nowrap;
 }
 
@@ -746,8 +1614,75 @@
   min-height: 321px;
 }
 
-.panel-link {
+.transactions-panel--empty {
+  min-height: 220px;
+}
+
+.transactions-panel--one {
+  min-height: 190px;
+}
+
+.transactions-panel--two {
+  min-height: 230px;
+}
+
+.transactions-panel--three {
+  min-height: 270px;
+}
+
+.transactions-panel__summary {
+  display: flex;
+  margin: auto 0 0;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 10px;
+  border-top: 1px solid #edf1ed;
+  color: #66746e;
+  font-size: 11px;
+  line-height: 14px;
+}
+
+.transactions-panel__summary span {
+  display: inline-flex;
+  min-width: 0;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.transactions-panel__summary b {
+  color: #a8b4ae;
+  font-weight: 400;
+}
+
+.transactions-panel__summary a {
+  display: inline-flex;
+  min-height: 28px;
   flex: 0 0 auto;
+  align-items: center;
+  gap: 4px;
+  padding: 0 8px;
+  border: 1px solid #dfe8e1;
+  border-radius: 8px;
+  background: #f7faf7;
+  color: #147d5a;
+  font-size: 10px;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.transactions-panel__summary a:hover {
+  border-color: #bfd3c5;
+  background: #edf6f1;
+}
+
+.panel-link {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 2px;
   color: #147d5a;
   font-size: 11px;
   font-weight: 600;
@@ -924,6 +1859,86 @@
 
 .goal-item__progress {
   margin-top: 0;
+}
+
+.goal-item__progress span {
+  transform-origin: left;
+  animation: goal-progress-in 900ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes goal-progress-in {
+  from {
+    max-width: 0;
+  }
+  to {
+    max-width: 100%;
+  }
+}
+
+.goal-item__add,
+.goal-item__action button {
+  box-sizing: border-box;
+  border: 0;
+  font: inherit;
+  cursor: pointer;
+}
+
+.goal-item__add {
+  display: inline-flex;
+  width: fit-content;
+  min-height: 28px;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 0 8px;
+  border: 1px solid #dfe8e1;
+  border-radius: 8px;
+  background: #f7faf7;
+  color: #147d5a;
+  font-size: 10px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.goal-item__add:hover {
+  border-color: #bfd3c5;
+  background: #edf6f1;
+}
+
+.goal-item__action {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.goal-item__action input {
+  width: 92px;
+  height: 28px;
+  box-sizing: border-box;
+  border: 1px solid #dfe8e1;
+  border-radius: 8px;
+  padding: 0 8px;
+  color: #182c28;
+  font: inherit;
+  font-size: 11px;
+}
+
+.goal-item__action button {
+  height: 28px;
+  border-radius: 8px;
+  padding: 0 8px;
+  background: #147d5a;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.goal-item__action button:last-child {
+  width: 28px;
+  padding: 0;
+  background: #edf1ed;
+  color: #53635c;
+  font-size: 16px;
 }
 
 .goal-item__amounts {
@@ -1110,6 +2125,15 @@
     gap: 16px;
   }
 
+  .dashboard-welcome__actions {
+    width: 100%;
+    align-items: stretch;
+  }
+
+  .dashboard-new-transaction {
+    flex: 0 0 auto;
+  }
+
   .dashboard-welcome h1 {
     font-size: 28px;
     line-height: 35px;
@@ -1123,11 +2147,6 @@
     min-height: 126px;
     gap: 12px;
     padding: 16px;
-  }
-
-  .summary-card__value {
-    font-size: clamp(20px, 5vw, 25px);
-    line-height: 30px;
   }
 
   .summary-card__label {
@@ -1225,10 +2244,6 @@
 
   .summary-card {
     min-height: 118px;
-  }
-
-  .summary-card__value {
-    font-size: 25px;
   }
 
   .dashboard-panel {

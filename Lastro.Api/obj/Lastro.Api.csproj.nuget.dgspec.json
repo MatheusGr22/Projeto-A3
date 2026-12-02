@@ -1,20 +1,20 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\jular\\Projeto-A3\\Lastro.Api\\Lastro.Api.csproj": {}
+    "C:\\Projetos\\faculdade\\finanças\\Projeto-A3\\lastro.api\\Lastro.Api.csproj": {}
   },
   "projects": {
-    "C:\\Users\\jular\\Projeto-A3\\Lastro.Api\\Lastro.Api.csproj": {
+    "C:\\Projetos\\faculdade\\finanças\\Projeto-A3\\lastro.api\\Lastro.Api.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\jular\\Projeto-A3\\Lastro.Api\\Lastro.Api.csproj",
+        "projectUniqueName": "C:\\Projetos\\faculdade\\finanças\\Projeto-A3\\lastro.api\\Lastro.Api.csproj",
         "projectName": "Lastro.Api",
-        "projectPath": "C:\\Users\\jular\\Projeto-A3\\Lastro.Api\\Lastro.Api.csproj",
-        "packagesPath": "C:\\Users\\jular\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\jular\\Projeto-A3\\Lastro.Api\\obj\\",
+        "projectPath": "C:\\Projetos\\faculdade\\finanças\\Projeto-A3\\lastro.api\\Lastro.Api.csproj",
+        "packagesPath": "C:\\Users\\Usuario\\.nuget\\packages\\",
+        "outputPath": "C:\\Projetos\\faculdade\\finanças\\Projeto-A3\\lastro.api\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
-          "C:\\Users\\jular\\AppData\\Roaming\\NuGet\\NuGet.Config"
+          "C:\\Users\\Usuario\\AppData\\Roaming\\NuGet\\NuGet.Config"
         ],
         "originalTargetFrameworks": [
           "net10.0"
@@ -86,7 +86,7 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.403/PortableRuntimeIdentifierGraph.json",
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.404/PortableRuntimeIdentifierGraph.json",
           "packagesToPrune": {
             "Microsoft.AspNetCore": "(,10.0.32767]",
             "Microsoft.AspNetCore.Antiforgery": "(,10.0.32767]",

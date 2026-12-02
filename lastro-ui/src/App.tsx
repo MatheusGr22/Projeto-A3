@@ -1,6 +1,7 @@
 
-import { lazy, Suspense } from 'react';
+import { lazy, Suspense, useEffect } from 'react';
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
+import { useLocation } from 'react-router-dom';
 import { AuthProvider } from './auth/AuthProvider';
 import { RequireAuth } from './auth/RequireAuth';
 import { Historico } from './pages/Historico/Historico';
@@ -10,9 +11,20 @@ import { Transacoes } from './pages/Transacoes/Transacoes';
 
 const Home = lazy(() => import('./pages/Home/Home'));
 
+function RouteScrollReset() {
+  const { pathname } = useLocation();
+
+  useEffect(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+  }, [pathname]);
+
+  return null;
+}
+
 export function App() {
   return (
     <BrowserRouter>
+      <RouteScrollReset />
       <AuthProvider>
         <Suspense fallback={<div className="auth-loading" role="status">Carregando…</div>}>
           <Routes>

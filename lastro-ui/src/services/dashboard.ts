@@ -22,6 +22,15 @@ export interface MetaFinanceira {
   icone: string;
 }
 
+export interface ContaFinanceira {
+  id: number;
+  nome: string;
+  saldoBase: number;
+  icone: string;
+  cor: string;
+  descricao: string;
+}
+
 export interface DashboardData {
   periodo: string;
   patrimonioTotal: number;
@@ -40,17 +49,67 @@ export interface DashboardData {
   despesasPorCategoria: DespesaCategoria[];
   ultimasTransacoes: Transacao[];
   metas: MetaFinanceira[];
+  contas: ContaFinanceira[];
 }
 
 export interface DashboardState {
   dados: DashboardData | null;
   isLoading: boolean;
   error: string;
+  reload: () => void;
 }
 
-export function useDashboard(periodo: string, intervalo: IntervaloDashboard): DashboardState {
-  const requestKey = `${periodo}|${intervalo}`;
-  const [state, setState] = useState<DashboardState & { requestKey: string }>({
+export async function adicionarValorMeta(id: number, valor: number) {
+  const { data } = await api.patch<MetaFinanceira>(
+    `/api/dashboard/metas/${id}/adicionar`,
+    { valor },
+  );
+  return data;
+}
+
+export async function listarContas() {
+  const { data } = await api.get<ContaFinanceira[]>('/api/contas');
+  return data;
+}
+
+export async function criarConta(input: {
+  nome: string;
+  saldoInicial: number;
+  icone: string;
+  cor: string;
+  descricao: string;
+}) {
+  const { data } = await api.post<ContaFinanceira>('/api/contas', input);
+  return data;
+}
+
+export async function atualizarConta(
+  id: number,
+  input: {
+    nome: string;
+    saldoInicial: number;
+    icone: string;
+    cor: string;
+    descricao: string;
+  },
+) {
+  const { data } = await api.put<ContaFinanceira>(`/api/contas/${id}`, input);
+  return data;
+}
+
+export async function excluirConta(id: number) {
+  await api.delete(`/api/contas/${id}`);
+}
+
+export function useDashboard(periodo: string, intervalo: IntervaloDashboard, conta: string): DashboardState {
+  const requestKey = `${periodo}|${intervalo}|${conta}`;
+  const [version, setVersion] = useState(0);
+  const [state, setState] = useState<{
+    dados: DashboardData | null;
+    isLoading: boolean;
+    error: string;
+    requestKey: string;
+  }>({
     dados: null,
     isLoading: true,
     error: '',
@@ -61,7 +120,7 @@ export function useDashboard(periodo: string, intervalo: IntervaloDashboard): Da
     let active = true;
 
     api.get<DashboardData>('/api/dashboard', {
-      params: { periodo: periodo || undefined, intervalo },
+      params: { periodo: periodo || undefined, intervalo, conta: conta || undefined },
     })
       .then(({ data }) => {
         if (active) setState({ dados: data, isLoading: false, error: '', requestKey });
@@ -80,12 +139,13 @@ export function useDashboard(periodo: string, intervalo: IntervaloDashboard): Da
     return () => {
       active = false;
     };
-  }, [intervalo, periodo, requestKey]);
+  }, [conta, intervalo, periodo, requestKey, version]);
 
   const requestMatches = state.requestKey === requestKey;
   return {
     dados: requestMatches ? state.dados : null,
     isLoading: state.isLoading || !requestMatches,
     error: requestMatches ? state.error : '',
+    reload: () => setVersion((value) => value + 1),
   };
 }

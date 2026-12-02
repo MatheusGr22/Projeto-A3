@@ -29,6 +29,7 @@ public static class DemoDataSeeder
             .SingleOrDefaultAsync(usuario => usuario.Email == email, cancellationToken);
         if (usuarioExistente is not null)
         {
+            await GarantirContasPainelDemonstracao(dbContext, usuarioExistente.Pessoa, cancellationToken);
             if (!usuarioExistente.DadosDemonstracaoSemeados)
             {
                 AdicionarTransacoesDemonstracao(dbContext, usuarioExistente.Pessoa);
@@ -175,6 +176,56 @@ public static class DemoDataSeeder
             }));
     }
 
+    private static async Task GarantirContasPainelDemonstracao(
+        AppDbContext dbContext,
+        Pessoa pessoa,
+        CancellationToken cancellationToken)
+    {
+        var contasTeste = await dbContext.ContasFinanceiras
+            .Where(conta =>
+                conta.PessoaId == pessoa.Id &&
+                (conta.Nome == "teste" || conta.Nome == "Test"))
+            .ToListAsync(cancellationToken);
+        if (contasTeste.Count > 0)
+        {
+            dbContext.ContasFinanceiras.RemoveRange(contasTeste);
+        }
+
+        var padroes = new[]
+        {
+            new { Nome = "Nubank", Saldo = 5495m, Icone = "wallet", Cor = "#8b5cf6" },
+            new { Nome = "Itaú", Saldo = 10625m, Icone = "landmark", Cor = "#147d5a" },
+            new { Nome = "Carteira", Saldo = 480m, Icone = "banknote", Cor = "#b58a4a" }
+        };
+
+        foreach (var padrao in padroes)
+        {
+            var conta = await dbContext.ContasFinanceiras
+                .SingleOrDefaultAsync(
+                    item => item.PessoaId == pessoa.Id && item.Nome == padrao.Nome,
+                    cancellationToken);
+            if (conta is null)
+            {
+                dbContext.ContasFinanceiras.Add(new ContaFinanceira
+                {
+                    Nome = padrao.Nome,
+                    SaldoBase = padrao.Saldo,
+                    DataSaldoBase = new DateTime(2026, 9, 1),
+                    Icone = padrao.Icone,
+                    Cor = padrao.Cor,
+                    Pessoa = pessoa
+                });
+            }
+            else
+            {
+                if (string.IsNullOrWhiteSpace(conta.Icone)) conta.Icone = padrao.Icone;
+                if (string.IsNullOrWhiteSpace(conta.Cor)) conta.Cor = padrao.Cor;
+            }
+        }
+
+        await dbContext.SaveChangesAsync(cancellationToken);
+    }
+
     private static void AdicionarDadosPainelDemonstracao(AppDbContext dbContext, Pessoa pessoa)
     {
         AjustarTransacaoDemonstracao(dbContext, pessoa.Id, "Compra pessoal", 650m, 670m);
@@ -189,6 +240,8 @@ public static class DemoDataSeeder
                 Nome = "Nubank",
                 SaldoBase = 5495m,
                 DataSaldoBase = new DateTime(2026, 9, 1),
+                Icone = "wallet",
+                Cor = "#8b5cf6",
                 Pessoa = pessoa
             },
             new ContaFinanceira
@@ -196,6 +249,17 @@ public static class DemoDataSeeder
                 Nome = "Itaú",
                 SaldoBase = 10625m,
                 DataSaldoBase = new DateTime(2026, 9, 1),
+                Icone = "landmark",
+                Cor = "#147d5a",
+                Pessoa = pessoa
+            },
+            new ContaFinanceira
+            {
+                Nome = "Carteira",
+                SaldoBase = 480m,
+                DataSaldoBase = new DateTime(2026, 9, 1),
+                Icone = "banknote",
+                Cor = "#b58a4a",
                 Pessoa = pessoa
             });
 

@@ -14,7 +14,9 @@ import {
 } from 'recharts';
 import {
   ChartNoAxesCombined,
+  Check,
   CircleHelp,
+  ChevronDown,
   Download,
   Landmark,
   Menu,
@@ -25,6 +27,7 @@ import {
 import { Sidebar } from '../../components/Sibebar';
 import { ChartHelp } from '../../components/ChartHelp';
 import { useAuth } from '../../auth/useAuth';
+import { useCountUp } from '../../hooks/useCountUp';
 import bellIcon from '../../assets/dashboard/bell.svg';
 import indicatorIcon from '../../assets/dashboard/indicator.svg';
 import lockKeyholeIcon from '../../assets/dashboard/lock-keyhole.svg';
@@ -73,6 +76,7 @@ export function Investimentos() {
   const [selectedType, setSelectedType] = useState<Investimento['tipo'] | 'Todos'>('Todos');
   const [periodoGrafico, setPeriodoGrafico] = useState<'6m' | '1y' | 'all'>('6m');
   const [modalAberto, setModalAberto] = useState(false);
+  const [menuTipoAberto, setMenuTipoAberto] = useState(false);
   const [salvando, setSalvando] = useState(false);
   const [form, setForm] = useState<InvestimentoInput>({
     ativo: '',
@@ -88,6 +92,10 @@ export function Investimentos() {
     0,
   );
   const taxaMediaAnual = capitalAplicado > 0 ? (rendimentoAnual / capitalAplicado) * 100 : 0;
+  const capitalAnimado = useCountUp(capitalAplicado, !isLoading && !error);
+  const ativosAnimados = useCountUp(investimentos.length, !isLoading && !error);
+  const rendimentoAnimado = useCountUp(rendimentoAnual, !isLoading && !error);
+  const taxaAnimada = useCountUp(taxaMediaAnual, !isLoading && !error);
   const investimentosFiltrados = investimentos.filter(
     (item) => selectedType === 'Todos' || item.tipo === selectedType,
   );
@@ -266,7 +274,7 @@ export function Investimentos() {
                 <span>Total investido hoje</span>
                 <Sprout size={17} aria-hidden="true" />
               </div>
-              <p className="investment-summary-card__value">{isLoading ? '…' : error ? '—' : formatarMoeda(capitalAplicado)}</p>
+              <p className="investment-summary-card__value">{isLoading ? '…' : error ? '—' : formatarMoeda(capitalAnimado)}</p>
               <p className="investment-summary-card__context">Soma dos valores aplicados</p>
             </article>
 
@@ -275,7 +283,7 @@ export function Investimentos() {
                 <span>Ativos na carteira</span>
                 <Landmark size={17} aria-hidden="true" />
               </div>
-              <p className="investment-summary-card__value">{isLoading ? '…' : error ? '—' : investimentos.length}</p>
+              <p className="investment-summary-card__value">{isLoading ? '…' : error ? '—' : Math.round(ativosAnimados)}</p>
               <p className="investment-summary-card__context">Aplicações registradas</p>
             </article>
 
@@ -284,7 +292,7 @@ export function Investimentos() {
                 <span>Rendimento anual estimado</span>
                 <TrendingUp size={17} aria-hidden="true" />
               </div>
-              <p className="investment-summary-card__value">{isLoading ? '…' : error ? '—' : formatarMoeda(rendimentoAnual)}</p>
+              <p className="investment-summary-card__value">{isLoading ? '…' : error ? '—' : formatarMoeda(rendimentoAnimado)}</p>
               <p className="investment-summary-card__context">Estimativa, não rendimento realizado</p>
             </article>
 
@@ -293,7 +301,7 @@ export function Investimentos() {
                 <span>Taxa anual média</span>
                 <ChartNoAxesCombined size={17} aria-hidden="true" />
               </div>
-              <p className="investment-summary-card__value">{isLoading ? '…' : error ? '—' : `${taxaMediaAnual.toLocaleString('pt-BR', { maximumFractionDigits: 2 })}%`}</p>
+              <p className="investment-summary-card__value">{isLoading ? '…' : error ? '—' : `${taxaAnimada.toLocaleString('pt-BR', { maximumFractionDigits: 2 })}%`}</p>
               <p className="investment-summary-card__context">Ponderada pelo capital aplicado</p>
             </article>
           </section>
@@ -571,17 +579,27 @@ export function Investimentos() {
               </label>
             </div>
             <div className="investments-modal__grid">
-              <label>
-                Tipo
-                <select value={form.tipo} onChange={(event) => setForm({ ...form, tipo: event.target.value as Investimento['tipo'] })}>
-                  {assetFilters.filter((item) => item.value !== 'Todos').map((item) => (
-                    <option key={item.value} value={item.value}>{item.label}</option>
-                  ))}
-                </select>
-              </label>
+              <div className="investments-custom-select">
+                <span>Tipo</span>
+                <button type="button" className="investments-custom-select__trigger" aria-expanded={menuTipoAberto} onClick={() => setMenuTipoAberto((aberto) => !aberto)}>
+                  <span>{nomeTipoInvestimento[form.tipo]}</span><ChevronDown size={14} aria-hidden="true" />
+                </button>
+                {menuTipoAberto && (
+                  <div className="investments-custom-select__menu">
+                    {assetFilters.filter((item) => item.value !== 'Todos').map((item) => (
+                      <button key={item.value} type="button" className={form.tipo === item.value ? 'is-active' : ''} onClick={() => {
+                        setForm({ ...form, tipo: item.value as Investimento['tipo'] });
+                        setMenuTipoAberto(false);
+                      }}>
+                        <span>{item.label}</span>{form.tipo === item.value && <Check size={14} aria-hidden="true" />}
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </div>
               <label>
                 Data da aplicação
-                <input required type="date" value={form.dataAplicacao} onChange={(event) => setForm({ ...form, dataAplicacao: event.target.value })} />
+                <input required type="date" lang="pt-BR" value={form.dataAplicacao} onChange={(event) => setForm({ ...form, dataAplicacao: event.target.value })} />
               </label>
             </div>
             <footer>

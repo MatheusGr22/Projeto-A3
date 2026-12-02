@@ -13,6 +13,7 @@ public sealed class DashboardService(AppDbContext dbContext, UsuarioAutenticado 
         ClaimsPrincipal principal,
         string? periodo,
         string intervalo,
+        string? conta,
         CancellationToken cancellationToken)
     {
         var pessoaId = await usuarioAutenticado.ObterPessoaIdAsync(principal, cancellationToken);
@@ -24,6 +25,10 @@ public sealed class DashboardService(AppDbContext dbContext, UsuarioAutenticado 
         var transacoes = dbContext.Transacoes
             .AsNoTracking()
             .Where(item => item.PessoaId == pessoaId.Value);
+        if (!string.IsNullOrWhiteSpace(conta))
+        {
+            transacoes = transacoes.Where(item => item.Conta == conta.Trim());
+        }
 
         var periodoEfetivo = periodo;
         if (string.IsNullOrWhiteSpace(periodoEfetivo))
@@ -37,16 +42,24 @@ public sealed class DashboardService(AppDbContext dbContext, UsuarioAutenticado 
         }
 
         if (!DateTime.TryParseExact(
-                $"{periodoEfetivo}-01",
+                periodoEfetivo,
                 "yyyy-MM-dd",
                 CultureInfo.InvariantCulture,
                 DateTimeStyles.None,
                 out var primeiroDia))
         {
-            throw new ArgumentException("O período deve estar no formato AAAA-MM.", nameof(periodo));
+            if (!DateTime.TryParseExact(
+                    $"{periodoEfetivo}-01",
+                    "yyyy-MM-dd",
+                    CultureInfo.InvariantCulture,
+                    DateTimeStyles.None,
+                    out primeiroDia))
+            {
+                throw new ArgumentException("O período deve estar no formato AAAA-MM ou AAAA-MM-DD.", nameof(periodo));
+            }
         }
-
-        var proximoPeriodo = primeiroDia.AddMonths(1);
+        var periodoDoDia = periodoEfetivo?.Length == 10;
+        var proximoPeriodo = periodoDoDia ? primeiroDia.AddDays(1) : primeiroDia.AddMonths(1);
         var transacoesDoMes = transacoes.Where(item =>
             item.Data >= primeiroDia && item.Data < proximoPeriodo);
         var efetivadas = transacoesDoMes.Where(item => item.Status != StatusTransacao.Pendente);
@@ -60,7 +73,8 @@ public sealed class DashboardService(AppDbContext dbContext, UsuarioAutenticado 
 
         var contas = await dbContext.ContasFinanceiras
             .Where(item => item.PessoaId == pessoaId.Value)
-            .Select(item => new { item.Nome, item.SaldoBase, item.DataSaldoBase })
+            .Where(item => string.IsNullOrWhiteSpace(conta) || item.Nome == conta.Trim())
+            .Select(item => new { item.Id, item.Nome, item.SaldoBase, item.DataSaldoBase, item.Icone, item.Cor })
             .ToListAsync(cancellationToken);
         var movimentos = new List<Transacao>();
         if (contas.Count > 0)
@@ -148,7 +162,8 @@ public sealed class DashboardService(AppDbContext dbContext, UsuarioAutenticado 
             .OrderBy(item => item.DataReferencia)
             .Select(item => new PontoPatrimonioDto(item.DataReferencia, item.Valor))
             .ToListAsync(cancellationToken);
-        var patrimonioTotal = saldoEmContas + totalInvestido;
+        var totalInvestidoExibido = string.IsNullOrWhiteSpace(conta) ? totalInvestido : 0m;
+        var patrimonioTotal = saldoEmContas + totalInvestidoExibido;
         var dataReferenciaAtual = proximoPeriodo.AddDays(-1);
         var periodoAnterior = primeiroDia.AddMonths(-1);
         var patrimonioMesAnterior = evolucao.FirstOrDefault(item =>
@@ -187,13 +202,25 @@ public sealed class DashboardService(AppDbContext dbContext, UsuarioAutenticado 
                 item.Status == StatusTransacao.Transferido &&
                 item.Categoria == "Investimentos")
             .SumAsync(item => (decimal?)item.Valor, cancellationToken) ?? 0m;
+        var todasContas = await dbContext.ContasFinanceiras
+            .AsNoTracking()
+            .Where(item => item.PessoaId == pessoaId.Value)
+            .OrderBy(item => item.Id)
+            .Select(item => new ContaFinanceiraDto(
+                item.Id,
+                item.Nome,
+                item.SaldoBase,
+                item.Icone,
+                item.Cor,
+                item.Descricao))
+            .ToListAsync(cancellationToken);
 
         return new DashboardDto(
-            periodoEfetivo,
+            periodoEfetivo ?? primeiroDia.ToString("yyyy-MM", CultureInfo.InvariantCulture),
             patrimonioTotal,
             saldoEmContas,
             contas.Count,
-            totalInvestido,
+            totalInvestidoExibido,
             receitasMes,
             despesasMes,
             orcamento,
@@ -206,6 +233,7 @@ public sealed class DashboardService(AppDbContext dbContext, UsuarioAutenticado 
             evolucao,
             categorias,
             ultimasTransacoes,
-            metas);
+            metas,
+            todasContas);
     }
 }

@@ -12,6 +12,78 @@ body {
   overflow-x: hidden;
 }
 
+select,
+.transactions-select,
+.investments-modal select,
+.transactions-modal select,
+.dashboard-transaction-modal select,
+.dashboard-account-modal select {
+  box-sizing: border-box;
+  min-height: 40px;
+  border: 1px solid #dfe5df;
+  border-radius: 9px;
+  background: #fff;
+  color: #182c28;
+  font: inherit;
+  font-size: 12px;
+  outline: none;
+  transition: border-color 160ms ease, box-shadow 160ms ease, background-color 160ms ease;
+}
+
+select {
+  appearance: none;
+  padding-right: 32px;
+  padding-left: 10px;
+  background-image:
+    linear-gradient(45deg, transparent 50%, #53635c 50%),
+    linear-gradient(135deg, #53635c 50%, transparent 50%);
+  background-position:
+    calc(100% - 14px) 50%,
+    calc(100% - 10px) 50%;
+  background-size: 4px 4px, 4px 4px;
+  background-repeat: no-repeat;
+  cursor: pointer;
+}
+
+select:hover,
+.transactions-select:hover,
+.investments-modal select:hover,
+.transactions-modal select:hover,
+.dashboard-transaction-modal select:hover,
+.dashboard-account-modal select:hover {
+  border-color: #cbd8ce;
+  background-color: #fcfdfc;
+}
+
+select:focus,
+.transactions-select:focus-within,
+.investments-modal select:focus,
+.transactions-modal select:focus,
+.dashboard-transaction-modal select:focus,
+.dashboard-account-modal select:focus {
+  border-color: #147d5a;
+  box-shadow: 0 0 0 3px rgb(20 131 94 / 9%);
+}
+
+input[type="date"],
+input[type="month"] {
+  min-height: 40px;
+  border: 1px solid #dfe5df;
+  border-radius: 9px;
+  background: #fff;
+  color: #182c28;
+  font: inherit;
+  font-size: 12px;
+  outline: none;
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+input[type="date"]:focus,
+input[type="month"]:focus {
+  border-color: #147d5a;
+  box-shadow: 0 0 0 3px rgb(20 131 94 / 9%);
+}
+
 .auth-loading {
   display: grid;
   min-height: 100dvh;

@@ -27,12 +27,8 @@ public sealed class TransacoesController(TransacaoService transacaoService) : Co
         }
 
         if (periodo is not null &&
-            !DateTime.TryParseExact(
-                $"{periodo}-01",
-                "yyyy-MM-dd",
-                System.Globalization.CultureInfo.InvariantCulture,
-                System.Globalization.DateTimeStyles.None,
-                out _))
+            !DateTime.TryParseExact(periodo, "yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture, System.Globalization.DateTimeStyles.None, out _) &&
+            !DateTime.TryParseExact(periodo, "yyyy-MM", System.Globalization.CultureInfo.InvariantCulture, System.Globalization.DateTimeStyles.None, out _))
         {
             return BadRequest(new { mensagem = "O período deve estar no formato AAAA-MM." });
         }

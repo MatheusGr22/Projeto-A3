@@ -50,6 +50,9 @@ public class AppDbContext : DbContext
         {
             entity.Property(conta => conta.Nome).HasMaxLength(60).IsRequired();
             entity.Property(conta => conta.SaldoBase).HasPrecision(18, 2);
+            entity.Property(conta => conta.Descricao).HasMaxLength(180);
+            entity.Property(conta => conta.Icone).HasMaxLength(30).IsRequired();
+            entity.Property(conta => conta.Cor).HasMaxLength(20).IsRequired();
             entity.HasIndex(conta => new { conta.PessoaId, conta.Nome }).IsUnique();
             entity.HasOne(conta => conta.Pessoa)
                 .WithMany(pessoa => pessoa.ContasFinanceiras)

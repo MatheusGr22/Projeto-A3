@@ -11,8 +11,7 @@
   flex-direction: column;
   justify-content: space-between;
   padding: 32px 20px 24px;
-  overflow-x: hidden;
-  overflow-y: auto;
+  overflow: visible;
   overscroll-behavior: contain;
   background: #102b25;
   color: #93aba2;
@@ -37,13 +36,17 @@
 .lastro-sidebar__menu {
   display: flex;
   flex-direction: column;
-  gap: 36px;
+  gap: 28px;
 }
 
 .lastro-sidebar__brand {
   display: block;
   width: 129px;
   height: 36px;
+}
+
+.lastro-sidebar__brand-mark {
+  display: none;
 }
 
 .lastro-sidebar__brand img {
@@ -98,6 +101,10 @@
   color: #93aba2;
 }
 
+.lastro-sidebar__account-icon {
+  display: none;
+}
+
 .lastro-sidebar__navigation ul {
   display: flex;
   flex-direction: column;
@@ -116,16 +123,50 @@
   gap: 11px;
   padding: 0 12px;
   border-radius: 8px;
-  color: #93aba2;
-  font-size: 12px;
+  color: #d6e1dc;
+  font-size: 13px;
   font-weight: 400;
-  line-height: 15px;
+  line-height: 16px;
   white-space: nowrap;
 }
 
 .lastro-sidebar__nav-item svg {
   flex: 0 0 18px;
-  color: #93aba2;
+  color: #d6e1dc;
+}
+
+.lastro-sidebar__nav-item[data-tooltip] {
+  position: relative;
+}
+
+.lastro-sidebar__nav-item[data-tooltip]::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  z-index: 30;
+  left: calc(100% + 10px);
+  top: 50%;
+  width: max-content;
+  max-width: 180px;
+  padding: 7px 9px;
+  border: 1px solid #dfe7e2;
+  border-radius: 7px;
+  background: #fff;
+  color: #182c28;
+  box-shadow: 0 4px 12px rgba(15, 46, 36, 0.12);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 14px;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-4px, -50%);
+  transition: opacity 120ms ease, transform 120ms ease;
+  white-space: nowrap;
+}
+
+.lastro-sidebar__nav-item[data-tooltip]:hover::after,
+.lastro-sidebar__nav-item[data-tooltip]:focus-visible::after {
+  opacity: 1;
+  transform: translate(0, -50%);
 }
 
 .lastro-sidebar__nav-item--active {
@@ -293,19 +334,31 @@
 }
 
 .lastro-sidebar__collapse-toggle {
+  position: absolute;
+  z-index: 21;
+  top: 36px;
+  right: -14px;
   display: flex;
-  width: 30px;
-  height: 30px;
-  flex: 0 0 30px;
+  width: 28px;
+  height: 28px;
   align-items: center;
   justify-content: center;
   padding: 0;
-  border: 0;
-  border-radius: 6px;
-  background: transparent;
-  color: #93aba2;
+  border: 1px solid #dfe4e0;
+  border-radius: 50%;
+  background: #fff;
+  color: #53635c;
   cursor: pointer;
-  transition: background-color 160ms ease, color 160ms ease;
+  box-shadow: 0 1px 4px rgba(15, 46, 36, 0.12);
+  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+}
+
+.lastro-sidebar__collapse-icon {
+  transition: transform 200ms ease;
+}
+
+.lastro-sidebar--desktop-collapsed .lastro-sidebar__collapse-icon {
+  transform: rotate(180deg);
 }
 
 .lastro-sidebar__mobile-close {
@@ -313,8 +366,9 @@
 }
 
 .lastro-sidebar__collapse-toggle:hover {
-  background: #25463c;
-  color: #fff;
+  border-color: #147d5a;
+  background: #fff;
+  color: #147d5a;
 }
 
 .lastro-sidebar__overlay,
@@ -330,13 +384,47 @@
 }
 
 .lastro-sidebar--desktop-collapsed .lastro-sidebar__brand {
-  width: 26px;
-  overflow: hidden;
+  width: 30px;
+  height: 36px;
 }
 
-.lastro-sidebar--desktop-collapsed .lastro-sidebar__collapse-toggle {
-  width: 26px;
-  flex-basis: 26px;
+.lastro-sidebar--desktop-collapsed .lastro-sidebar__brand img {
+  display: none;
+}
+
+.lastro-sidebar--desktop-collapsed .lastro-sidebar__brand-mark {
+  display: flex;
+  width: 30px;
+  height: 36px;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 4px;
+  padding-bottom: 3px;
+  box-sizing: border-box;
+}
+
+.lastro-sidebar__brand-mark i {
+  display: block;
+  width: 6px;
+  border-radius: 2px;
+  background: #bce9ce;
+}
+
+.lastro-sidebar__brand-mark i:nth-child(1) {
+  height: 16px;
+}
+
+.lastro-sidebar__brand-mark i:nth-child(2) {
+  height: 23px;
+}
+
+.lastro-sidebar__brand-mark i:nth-child(3) {
+  height: 30px;
+}
+
+.lastro-sidebar--desktop-collapsed .lastro-sidebar__brand-row {
+  height: 36px;
+  justify-content: center;
 }
 
 .lastro-sidebar--desktop-collapsed .lastro-sidebar__menu {
@@ -361,7 +449,18 @@
 }
 
 .lastro-sidebar--desktop-collapsed .lastro-sidebar__account {
+  height: 30px;
   justify-content: center;
+}
+
+.lastro-sidebar--desktop-collapsed .lastro-sidebar__account-chevrons {
+  display: none;
+}
+
+.lastro-sidebar--desktop-collapsed .lastro-sidebar__account-icon {
+  display: block;
+  flex-basis: 18px;
+  color: #bce9ce;
 }
 
 .lastro-sidebar--desktop-collapsed .lastro-sidebar__navigation ul {
@@ -385,15 +484,18 @@
 .lastro-sidebar--desktop-collapsed .lastro-sidebar__profile {
   position: relative;
   width: 56px;
-  height: 88px;
-  flex-wrap: wrap;
+  height: 92px;
+  flex-direction: column;
   justify-content: center;
-  gap: 0;
-  padding-top: 8px;
+  gap: 8px;
+  padding-top: 12px;
 }
 
 .lastro-sidebar--desktop-collapsed .lastro-sidebar__logout {
-  margin-top: 4px;
+  width: 24px;
+  height: 24px;
+  flex-basis: 24px;
+  margin: 0;
 }
 
 @media (min-width: 641px) and (max-width: 1024px) {
@@ -403,14 +505,37 @@
     padding: 24px 10px;
   }
 
-  .lastro-sidebar:not(.lastro-sidebar--tablet-expanded) .lastro-sidebar__brand {
-    width: 26px;
-    overflow: hidden;
+  .lastro-sidebar__collapse-toggle {
+    top: 24px;
   }
 
-  .lastro-sidebar:not(.lastro-sidebar--tablet-expanded) .lastro-sidebar__collapse-toggle {
-    width: 26px;
-    flex-basis: 26px;
+  .lastro-sidebar:not(.lastro-sidebar--tablet-expanded) .lastro-sidebar__collapse-icon {
+    transform: rotate(180deg);
+  }
+
+  .lastro-sidebar:not(.lastro-sidebar--tablet-expanded) .lastro-sidebar__brand {
+    width: 30px;
+    height: 36px;
+  }
+
+  .lastro-sidebar:not(.lastro-sidebar--tablet-expanded) .lastro-sidebar__brand img {
+    display: none;
+  }
+
+  .lastro-sidebar:not(.lastro-sidebar--tablet-expanded) .lastro-sidebar__brand-mark {
+    display: flex;
+    width: 30px;
+    height: 36px;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 4px;
+    padding-bottom: 3px;
+    box-sizing: border-box;
+  }
+
+  .lastro-sidebar:not(.lastro-sidebar--tablet-expanded) .lastro-sidebar__brand-row {
+    height: 36px;
+    justify-content: center;
   }
 
   .lastro-sidebar:not(.lastro-sidebar--tablet-expanded) .lastro-sidebar__menu {
@@ -435,7 +560,18 @@
   }
 
   .lastro-sidebar:not(.lastro-sidebar--tablet-expanded) .lastro-sidebar__account {
+    height: 30px;
     justify-content: center;
+  }
+
+  .lastro-sidebar:not(.lastro-sidebar--tablet-expanded) .lastro-sidebar__account-chevrons {
+    display: none;
+  }
+
+  .lastro-sidebar:not(.lastro-sidebar--tablet-expanded) .lastro-sidebar__account-icon {
+    display: block;
+    flex-basis: 18px;
+    color: #bce9ce;
   }
 
   .lastro-sidebar:not(.lastro-sidebar--tablet-expanded) .lastro-sidebar__navigation ul {
@@ -458,15 +594,18 @@
 
   .lastro-sidebar:not(.lastro-sidebar--tablet-expanded) .lastro-sidebar__profile {
     width: 56px;
-    height: 88px;
-    flex-wrap: wrap;
+    height: 92px;
+    flex-direction: column;
     justify-content: center;
-    gap: 0;
-    padding-top: 8px;
+    gap: 8px;
+    padding-top: 12px;
   }
 
   .lastro-sidebar:not(.lastro-sidebar--tablet-expanded) .lastro-sidebar__logout {
-    margin-top: 4px;
+    width: 24px;
+    height: 24px;
+    flex-basis: 24px;
+    margin: 0;
   }
 
   .lastro-sidebar--tablet-expanded {

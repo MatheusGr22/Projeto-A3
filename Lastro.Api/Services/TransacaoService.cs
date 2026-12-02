@@ -39,16 +39,29 @@ public sealed class TransacaoService(AppDbContext dbContext, UsuarioAutenticado 
         }
 
         if (!DateTime.TryParseExact(
-                $"{periodoEfetivo}-01",
+                periodoEfetivo,
                 "yyyy-MM-dd",
                 System.Globalization.CultureInfo.InvariantCulture,
                 System.Globalization.DateTimeStyles.None,
                 out var primeiroDia))
         {
-            throw new ArgumentException("O período deve estar no formato AAAA-MM.", nameof(periodo));
+            if (!DateTime.TryParseExact(
+                    $"{periodoEfetivo}-01",
+                    "yyyy-MM-dd",
+                    System.Globalization.CultureInfo.InvariantCulture,
+                    System.Globalization.DateTimeStyles.None,
+                    out primeiroDia))
+            {
+                throw new ArgumentException("O período deve estar no formato AAAA-MM ou AAAA-MM-DD.", nameof(periodo));
+            }
         }
 
-        var proximoPeriodo = primeiroDia.AddMonths(1);
+        var periodoDoDia = periodoEfetivo?.Length == 10;
+        if (periodoDoDia)
+        {
+            periodoEfetivo = primeiroDia.ToString("yyyy-MM-dd");
+        }
+        var proximoPeriodo = periodoDoDia ? primeiroDia.AddDays(1) : primeiroDia.AddMonths(1);
         var periodoQuery = query.Where(transacao =>
             transacao.Data >= primeiroDia && transacao.Data < proximoPeriodo);
 
